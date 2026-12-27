@@ -1,0 +1,27 @@
+{
+  "title": "Hitchin's conjecture for the exceptional Lie algebras and congruences in the classical types",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-28",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "The preprint proves Hitchin's restriction conjecture for all 27 primitive degrees counted across the five exceptional complex simple Lie algebras. It computes alternating traces on principal summands using integral root models and finite-field reductions. For the classical types it gives uniform results in five composite degrees, congruence families and valuation formulas. A standalone Python program reconstructs the exceptional certificates and checks the finite calculations in the classical arguments.",
+  "keywords": [
+    "Hitchin's conjecture",
+    "exceptional Lie algebras",
+    "principal three-dimensional subalgebras",
+    "primitive forms",
+    "alternating traces",
+    "congruences"
+  ],
+  "language": "eng",
+  "version": "1.0.0"
+}

@@ -1,0 +1,2413 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,margin=28mm,headheight=14pt]{geometry}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,
+  pdfauthor={Qian Peng and Peiwei Wu},
+  pdftitle={Hitchin's conjecture for the exceptional Lie algebras and congruences in the classical
+types}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+
+\title{Hitchin's conjecture for the exceptional Lie algebras\\
+  and congruences in the classical types}
+\author{Qian Peng\thanks{Corresponding author: \texttt{qianpeng@student.unimelb.edu.au}} \and Peiwei Wu}
+\date{December 28, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Hitchin's conjecture on the restriction of primitive alternating
+forms for all five exceptional complex simple Lie algebras. For each of
+the 27 pairs of a type and a primitive degree, every nonzero primitive
+restricts nontrivially to the principal summand of that dimension.
+In composite degree we compute alternating traces over a prime field
+by discarding length-$p$ lowering strings and working on multiplicity
+spaces. In degree 39 for $E_8$ the largest surviving exterior
+multiplicity is 198. A second calculation in degree 27 uses two columns
+of a standard polynomial modulo $29^2$. In the classical types we obtain
+all-rank results in five composite degrees, congruence families in
+unbounded degree, exact valuations for prime-power parameters and a finite
+test in each fixed degree.
+\end{abstract}
+
+\section{The restriction problem}\label{sec:statements}
+
+Let $\mathfrak g$ be a complex simple Lie algebra. Fix a principal
+$\mathfrak{sl}_2$-triple $(e,h,f)$, so that $e$ is regular nilpotent,
+$[e,f]=h$, $[h,e]=2e$ and $[h,f]=-2f$. Write
+$L_b=\operatorname{Sym}^b\mathbb C^2$.
+On a compact connected group with this complexified Lie algebra,
+bi-invariant forms represent cohomology with complex coefficients.
+We identify them with $(\Lambda^\bullet\mathfrak g^*)^{\mathfrak g}$.
+Let $P_d(\mathfrak g)$ be the degree-$d$ space of Hopf primitives.
+Thus multiplication of the group pulls a primitive class back to the sum
+of its two pullbacks by the projections. Adding a decomposable class
+to a generator need not preserve this condition.
+
+Hitchin's question arose in the study of polyvector fields on moduli
+spaces of bundles \cite[Section~2.2]{Hitchin2011}. In the formulation of
+Bushek and Kumar \cite[Conjecture~2.3 and Remark~2.4]{BK}, the assertion
+$H(\mathfrak g,d)$ is that for every nonzero $\alpha\in P_d(\mathfrak g)$
+there is an irreducible principal submodule $W\subset\mathfrak g$ with
+\[
+ \dim W=d,\qquad \alpha|_{\Lambda^d W}\ne0.
+\]
+Principal triples are conjugate. The principal decomposition and the
+structure theorem for primitive forms \cite{BK,Kostant1959,Koszul} give
+\[
+ [\mathfrak g:L_{2m}]=\dim P_{2m+1}(\mathfrak g)
+ =\text{multiplicity of }m\text{ among the exponents}.
+\]
+These are all the primitive degrees. We use the standard
+characteristic-zero structure theory of simple Lie algebras, including
+the Chevalley--Serre presentation, highest weight theory and Chevalley
+restriction. We give the integral models, finite recurrences and numerical
+certificates explicitly.
+
+\begin{theorem}[Exceptional types]\label{th:exceptional}
+Hitchin's conjecture holds for every exceptional simple Lie algebra.
+For each of the following 27 pairs the principal summand $W\simeq L_{d-1}$
+is unique for the fixed triple.
+\[
+\begin{array}{c|l}
+\mathfrak g & d\\ \hline
+G_2 &3,11\\
+F_4 &3,11,15,23\\
+E_6 &3,9,11,15,17,23\\
+E_7 &3,11,15,19,23,27,35\\
+E_8 &3,15,23,27,35,39,47,59
+\end{array}
+\]
+\end{theorem}
+
+The computational difficulty is most apparent in $E_8$. Fixing one
+argument of an alternating trace in degree 39 still leaves $2^{38}$
+subsets in the usual recurrence. Instead we keep integer weights and
+reduce the lowering map modulo 47. Strings of length 47 can be removed
+even in the middle of a tensor product calculation. Five short strings
+remain in the adjoint representation. Their contributions to the trace,
+before weighting by dimension, are $16,8,45,25,5$. The weighted sum is
+$5$ modulo 47. Sections~\ref{sec:short}--\ref{sec:cert} justify this
+calculation and give the corresponding data in every composite degree.
+
+\subsection{Classical statements}
+
+For $1\le m<n$ put $d=2m+1$. Let $T(m,n)$ mean that at least one of
+the following conditions holds. The dimension $n$ is the size of the
+nontrivial principal block. Write $v_p$ for the valuation with $v_p(p)=1$.
+The integer $c_m(n)$ is defined by \eqref{eq:scalar}, and the integer
+moment $N(a,b)$ by the Sylvester determinant in Section~\ref{sec:two}.
+\begin{enumerate}
+\item $d$ is prime.
+\item $d\in\{9,15,21,25,27\}$.
+\item $n=m+1$.
+\item $m+1=p^a$ for a prime $p$ and $a\ge1$, and $p^a\mid n$.
+\item $m=p-1$ for an odd prime $p$, $n=sp+r$ with $1\le r<p$,
+$s\equiv0$ or $-1\pmod p$, and $p\nmid N(r-1,p-r-1)$. The last
+condition holds whenever $\min(r,p-r)\le3$.
+\item $m=p^a$ for an odd prime $p$ and $a\ge1$, and either $v_p(n)=a$
+or both $a=1$ and $p\mid n$.
+\item $n>m+1$ and $n^2-(m+1)^2$ does not divide $c_m(m+1)$.
+\item $p=2m+3$ is prime and $n\equiv\pm(m+1)\pmod p$.
+\item $d=33$ and $n\equiv\pm17\pmod{37}$.
+\end{enumerate}
+
+\begin{theorem}[Classical types]\label{th:classical}
+Under $T(m,n)$ the defining trace form of degree $2m+1$ is nonzero
+on the principal summand from the block of size $n$ in each row below.
+In these cases $H(\mathfrak g,2m+1)$ holds.
+\[
+\begin{array}{c|c|l}
+\mathfrak g& n & m\\ \hline
+ A_{n-1} & n &1\le m<n\\
+ B_\ell &2\ell+1 &2r-1,\quad 1\le r\le\ell\\
+ C_\ell &2\ell &2r-1,\quad 1\le r\le\ell\\
+ D_\ell\ (\ell\ge4)&2\ell-1 &2r-1,\quad 1\le r<\ell
+\end{array}
+\]
+In $D_\ell$ the Pfaffian direction in degree $2\ell-1$ is detected
+unconditionally. For odd $\ell$ this proves $H(\mathfrak g,2\ell-1)$.
+For even $\ell$ it detects every primitive with nonzero Pfaffian
+component in the trace and Pfaffian basis, and $T(\ell-1,2\ell-1)$
+suffices for the whole repeated primitive space.
+\end{theorem}
+
+The two theorems include every primitive degree through 31 in every
+simple type. In type $D_{2k}$ the choice of $W$ in the repeated degree
+may depend on $\alpha$. A linear map from a two-dimensional space to
+a line cannot be injective. Section~\ref{sec:orthogonal} makes the two
+choices explicit.
+
+\subsection{Earlier results and organization}
+
+Kostant studied standard polynomials and cohomology in
+\cite{Kostant1958} and established the principal subgroup theorem in
+\cite{Kostant1959}. Bushek and Kumar \cite[Theorem~2.5]{BK} reduced
+the conjecture to the simply laced types. We verify the two exceptional
+foldings on the actual strings used for the trace. Hitchin
+\cite[Sections~4--5]{Hitchin2023} treats the Euler direction for
+$\mathrm{SO}(2\ell)$, the largest degree for $\mathrm{SU}(n)$, the
+corresponding symplectic case and examples for $\mathrm{Spin}(7)$ and
+$\mathrm{Spin}(9)$. His rank-two duality argument includes $G_2$.
+
+Boming Jia \cite[Theorem~1.1 and Corollary~3.3]{Jia} proved the odd
+prime degree result for $\mathfrak{sl}_n$ and the corresponding results
+for types $B$ and $C$. We use his normalization of the classical string.
+Section~\ref{sec:trace} isolates the hypotheses of his translation
+argument for an arbitrary representation. Sections~\ref{sec:roots}--\ref{sec:cert}
+prove Theorem~\ref{th:exceptional}. Section~\ref{sec:precision}
+gives a second proof in degree 27 and explains why some small primes
+cannot detect the trace. The classical proof begins in
+Section~\ref{sec:scalar}. Sections~\ref{sec:two}--\ref{sec:digit}
+compute the finer congruences by extracting coefficients of matrices
+over exterior algebras. The final section describes the exact arithmetic
+in the accompanying program.
+
+\section{Primitive traces and prime degrees}\label{sec:trace}
+
+For endomorphisms of a finite-dimensional space $V$ define the standard polynomial
+\[
+ \operatorname{St}_r(A_1,\ldots,A_r)
+ =\sum_{\sigma\in S_r}\operatorname{sgn}(\sigma)
+ A_{\sigma(1)}\cdots A_{\sigma(r)}.
+\]
+For a representation $\rho$ and $A_i=\rho(w_i)$, set $d=2m+1$ and write
+\begin{equation}\label{eq:cyclic}
+ \Omega_d^\rho(w_0,\ldots,w_{2m})
+ =\operatorname{tr}\bigl(\operatorname{St}_{2m}(A_0,\ldots,A_{2m-1})A_{2m}\bigr).
+\end{equation}
+We suppress $\rho$ when it is understood and also apply $\Omega_d$ directly to
+matrices. Every cyclic class occurs once. Rotation preserves sign in odd
+length, so $\operatorname{tr}\operatorname{St}_d=d\Omega_d$. Over the
+integers this proves alternation. In characteristic dividing $d$ we
+reduce \eqref{eq:cyclic} itself.
+
+\paragraph{Primitivity.} Work on a compact real form and complexify. A useful feature of the
+bi-invariant representative is its uniqueness. Indeed, averaging a
+closed form under left and right translations preserves its class
+because the group is connected. Every bi-invariant form is parallel for
+a bi-invariant metric, since on left-invariant fields the connection is
+$\nabla_XY=[X,Y]/2$ and the form is adjoint-invariant. It is therefore
+harmonic, and an exact harmonic form vanishes.
+
+Let $P$ be an invariant symmetric $(m+1)$-linear form. We claim that
+the alternation of
+\[
+ P(X_0,[X_1,X_2],\ldots,[X_{2m-1},X_{2m}])
+\]
+is primitive. For two connection forms $A,B$ on a trivial bundle integrate $P(F,\ldots,F)$ for the
+affine path $\mathcal A=(1-t)A+tB$ over the interval, using its curvature $F$ on the product
+with the interval. Denote the result by $C(A,B)$. The Bianchi identity
+$dF+[\mathcal A,F]=0$ and invariance make the integrand closed. Stokes on the affine triangle gives
+$C(A,C')=C(A,B)+C(B,C')$ modulo exact forms. Simultaneous gauge change preserves this construction
+since the connection transform is affine and the curvature transforms by conjugacy.
+
+For $\theta=g^{-1}dg$, the path $t\theta$ has curvature
+$dt\wedge\theta+(t^2-t)\theta\wedge\theta$. Thus $C(0,\theta)$ is a nonzero scalar multiple of the
+stated alternation, by the integral of $(t^2-t)^m$. On a product with coordinates $g,u$, insert
+the intermediate connection $u^{-1}du$ between zero and $(gu)^{-1}d(gu)$. The second edge is the
+gauge transform by $u$ of the path for $g$.
+Thus for multiplication $\mu$ and projections $\pi_i$ we have
+\[
+ \mu^*[C(0,\theta)]=\pi_1^*[C(0,\theta)]+\pi_2^*[C(0,\theta)].
+\]
+This proves the claim. For a representation use the polarization of $\operatorname{tr}(X^{m+1})$.
+The curvature expression then yields $\operatorname{tr}(\theta^{2m+1})$ up to a nonzero factor,
+hence the alternating trace. The same argument applies to the Pfaffian. These forms are
+bi-invariant, so the invariant-form identification with cohomology applies, including in degrees
+containing products of lower generators.
+
+In particular, if the primitive space is one-dimensional, any one
+nonzero evaluation of \eqref{eq:cyclic} on a basis of the principal
+summand proves $H(\mathfrak g,d)$. This argument does not require a
+choice of basic invariant polynomial.
+
+\subsection{Translation on cyclic orderings}
+The following version of Jia's argument \cite[Lemmas~3.1--3.2]{Jia}
+will apply to both the defining representations and the exceptional
+models.
+
+\begin{lemma}[Prime degree]\label{th:prime}
+Let $p=2m+1$ be prime. In a finite-dimensional representation let $Y$ be the matrix of the
+principal lowering element, and $x$ a matrix of weight $2m$ killed by commutation with the raising
+element. Suppose that in a single basis all entries of $x$ and of every $Y^i/i!$ belong to
+$\mathbb Z_{(p)}$, the rationals with denominator prime to $p$. Write
+$X(t)=\exp(tY)x\exp(-tY)=\sum_{i=0}^{2m} X_i t^i$ and $T=\operatorname{tr}(xY^m/m!)$. Then
+\begin{equation}\label{eq:prime}
+(-1)^{m(m+1)/2}m!\,\Omega_p(X_0,\ldots,X_{2m})\equiv -T\pmod p.
+\end{equation}
+\end{lemma}
+
+\begin{proof} Put $U(t)=\exp(tY)$, a finite polynomial satisfying the addition law even after
+reduction. The trace of $xU(t)$ is $Tt^m$ by weights in characteristic zero, hence also after
+reduction. Evaluate $\Omega_p$ on $X(0),\ldots,X(p-1)$. Multilinearity multiplies the original
+value by the Vandermonde $\prod_{r=1}^{p-1}r!=(-1)^{m(m+1)/2}m!$ modulo $p$, using
+$r!(p-r)!\equiv(-1)^r r$ from Wilson's identity.
+
+Translate labels in a cyclic ordering of $\mathbb F_p$. Both sign and trace are unchanged, by
+evenness of translations and conjugation by $U$. Every orbit of size $p$ drops out. A fixed cyclic
+ordering has a translation-equivariant successor map, hence lists $0,a,2a,\ldots,(p-1)a$ for some
+$a\ne0$. Its sign is $a^{p(p-1)/2}=a^m$ modulo $p$ by scaling the Vandermonde. Its trace is
+$\operatorname{tr}((xU(a))^p)=\operatorname{tr}(xU(a))^p=Ta^m$ by triangularizing over the
+algebraic closure. Summation gives $(p-1)T=-T$. This proves \eqref{eq:prime}. For a common
+integral model with larger residue field the corresponding right side is $-\bar T^p$. The
+simplification to $-\bar T$ uses the prime field.
+\end{proof}
+
+\section{Integral models and the prime certificates}\label{sec:roots}
+
+\subsection{Roots and representation matrices}\label{sec:rootdata}
+
+For $E_r$ take the chain $1,\ldots,r-1$ with node $r$ attached to 3. For $D_4$ attach 4 to 2. The
+Cartan matrix $A$ has diagonal 2, edge entries $-1$, and all remaining entries zero. In
+simple-root coordinates start with the unit vectors and adjoin $b+\alpha_i$ when $(Ab)_i=-1$. This
+gives all positive roots by the root-string rule. Indeed a nonsimple positive root has a positive
+simple pairing in its support, necessarily 1, so can be shortened. Sort by height and then
+lexicographically. Include negatives. Set $H_b=\sum b_i H_i$ for the simple coroot basis. Our
+convention is
+\[
+[x_a,H_i]=-(Aa)_i x_a,\qquad
+ [x_a,x_b]=
+ \begin{cases}
+ -H_a& b=-a,\\
+ (-1)^{\sum_i a_ib_i+\sum_{i>j,\ i\sim j}a_i b_j}x_{a+b}&a+b\text{ a root},\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+Use $E_i=x_{\alpha_i}$ and $F_i=-x_{-\alpha_i}$. Put
+\[
+c=A^{-1}(2,\ldots,2)^t,\qquad e=\sum E_i,\quad h=\sum c_iH_i,\quad f=\sum c_i F_i.
+\]
+The equation $Ac=2\mathbf 1$ gives the triple relations. All adjoint weights are even, twice root
+height away from weight zero. The dimension of the zero space is the rank, so the number of
+irreducibles is the rank and $e$ is regular. Subtracting consecutive positive height
+multiplicities gives the exponents.
+
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}lrll@{}}\hline
+Type & Positive roots & $c$ & Exponents\\ \hline
+$D_4$ & $12$ & $6, 10, 6, 6$ & $1, 3, 3, 5$\\
+$E_6$ & $36$ & $16, 30, 42, 30, 16, 22$ & $1, 4, 5, 7, 8, 11$\\
+$E_7$ & $63$ & $34, 66, 96, 75, 52, 27, 49$ & $1, 5, 7, 9, 11, 13, 17$\\
+$E_8$ & $120$ & $92, 182, 270, 220, 168, 114, 58, 136$ & $1, 7, 11, 13, 17, 19, 23, 29$\\
+\hline\end{tabular}
+\end{center}
+
+For $D_4,E_8$ use the adjoint. For $E_6,E_7$ construct the 27 and 56, respectively, and also use
+the adjoint for $E_7$. Start the small representations with Dynkin label 1 at node $r-1$ and zeros
+elsewhere. In breadth-first order, process nodes in increasing order and adjoin $w-A_{\cdot i}$
+for $w_i=1$. The lowering arrow has coefficient 1. The raising arrow reverses it when $w_i=-1$.
+All other arrows are zero. To recover $x_a$ for a nonsimple positive or negative root, write
+$a=b\pm\alpha_i$ with $b$ of smaller absolute height, taking the least
+possible $i$. Bracket the image of $x_b$ on the left by $E_i$ or
+$F_i$, respectively, and divide by the coefficient of $x_a$ in that
+bracket in the root model. In the 56 the principal decomposition in characteristic zero is
+$L_{27}\oplus L_{17}\oplus L_9$ by weight counts.
+
+The verifier checks $[H_i,E_j]=A_{ij}E_j$, the analogous lowering relation,
+$[E_i,F_j]=\delta_{ij}H_i$, commutativity of the Cartan and the Serre powers $(\operatorname{ad}
+E_i)^{1-A_{ij}}E_j=0$ for $i\ne j$ and likewise for $F$. It also checks the two simple actions
+against every basis image of the algebra. Thus all the matrices used in the trace really belong to
+the stated representation. In the root model the Cartan weights are precisely the roots and zero
+of multiplicity $r$. The highest root occurs and is killed by all $E_i$. By complete reducibility
+the model contains the simple module of that highest weight, namely the adjoint module. The
+dimensions agree. For the normalization, an intertwiner takes each simple root vector to a
+multiple of the correspondingly named vector. Applying $F_i$ shows that $H_i$ has that same
+multiplier. Applying $E_j$ to $H_i$ makes adjacent multipliers equal since $A_{ij}=-1$. A common
+scaling therefore fixes all the indicated vectors.
+
+\subsection{Two normalizations of a principal string}\label{sec:lists}
+
+For an exponent $m$ of multiplicity one choose the integral vector $x$ of content one in the kernel of
+$\operatorname{ad}e$ from height $m$ to $m+1$, with last nonzero coordinate positive. Use
+\[
+w_i=(\operatorname{ad}f)^i x/i!,\qquad 0\le i\le 2m.
+\]
+These form a basis over $\mathbb Q$ of the desired copy. They have weights $2m-2i$, and
+$[f,w_i]=(i+1)w_{i+1}$, with zero last image. In the alternating-line calculations we take $p>d$,
+so all these denominators are units.
+
+For degrees 35 and 39 the highest vectors are as follows. A digit string in a subscript records
+the simple-root coefficients in order.
+\[
+\begin{array}{c|c|l}
+ &m&x\\\hline
+ E_7&17&x_{2343212}\\
+ E_8&17&-x_{12333212}+x_{12432212}-x_{13432112}+x_{23432102}\\
+ E_8&19&x_{12443212}-x_{13433212}+x_{23432212}
+\end{array}
+\]
+
+We call $(w_i)$ the Taylor list. For a second integral basis set $G_0=x$
+and let $G_{i+1}$ be $[f,G_i]$ divided by the positive greatest common
+divisor of its coordinates in the root and Cartan basis. Write $D_i$
+for the product of the first $i$ divisors, with $D_0=1$. Then
+\begin{equation}\label{eq:change}
+ w_i=\frac{D_i}{i!}G_i,\qquad
+ \Omega_d(w_0,\ldots,w_{d-1})=
+ \left(\prod_{i=0}^{d-1}\frac{D_i}{i!}\right)\Omega_d(G_0,\ldots,G_{d-1}).
+\end{equation}
+We call $(G_i)$ the content-one list. Both bases are defined over
+$\mathbb Q$ before any reduction. When we write $B_i$ for an image in a
+representation, we specify which list is being used.
+
+\subsection{Evaluation in prime degree}\label{sec:prime}
+
+Take $Y=\rho(f)$ and $Q_0=I$. Use the representations of dimensions $28,27,56,248$.
+For the Taylor list, $T=\operatorname{tr}(\rho(x)Q_m)$ in
+Lemma~\ref{th:prime}.
+
+In the order $D_4,E_6,E_7,E_8$, the code constructs $Q_i=YQ_{i-1}/i$ through $i=10,16,27,58$,
+respectively, checking exact divisions and the next zero product. These are the top weights in the
+chosen representations. The checks of \eqref{eq:prime} are as follows.
+
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}lrrrr@{}}\hline
+Algebra & $\dim V$ & $d$ & $T\bmod d$ & $\Omega_d\bmod d$\\ \hline
+$D_4$ & $28$ & $11$ & $10$ & $1$\\
+$E_6$ & $27$ & $11$ & $4$ & $7$\\
+$E_6$ & $27$ & $17$ & $6$ & $10$\\
+$E_6$ & $27$ & $23$ & $18$ & $5$\\
+$E_7$ & $56$ & $11$ & $7$ & $4$\\
+$E_7$ & $56$ & $19$ & $6$ & $13$\\
+$E_7$ & $56$ & $23$ & $13$ & $10$\\
+$E_8$ & $248$ & $23$ & $7$ & $16$\\
+$E_8$ & $248$ & $47$ & $38$ & $38$\\
+$E_8$ & $248$ & $59$ & $22$ & $22$\\
+\hline\end{tabular}
+\end{center}
+
+For example, the last row uses the highest root $(2,4,6,5,4,3,2,3)$
+and $Q_{29}$. In degree three use the ordered triple itself. The four
+values of $\Omega_3(e,f,h)=\operatorname{tr}(\rho(h)^2)$ are respectively
+$672,1872,9576,148800$.
+
+\subsection{A direct alternating product}\label{sec:direct}
+
+For small composite degrees we also use the content-one list with
+$B_i=\rho(G_i)$. The following values are residues of the cyclic trace on these matrices.
+
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}lrr@{}}\hline
+Algebra & $d$ & $\Omega_d(B_0,\ldots,B_{d-1})\bmod 101$\\ \hline
+$E_6$ & $9$ & $60$\\
+$E_6$ & $15$ & $3$\\
+$E_7$ & $15$ & $81$\\
+$E_8$ & $15$ & $58$\\
+\hline\end{tabular}
+\end{center}
+
+To reproduce this table work modulo 101. Set $R(\varnothing)=B_0$. For $S\subseteq\{1,\ldots,2m\}$ use
+\begin{equation}\label{eq:subset}
+R(S)=\sum_{i\in S}(-1)^{|\{s\in S:s<i\}|} B_iR(S\setminus\{i\}).
+\end{equation}
+Expanding by the leftmost factor shows that $R(S)$ is the standard
+polynomial on the letters in $S$ in increasing index order, multiplied
+on the right by $B_0$. The trace at the full set gives the table since
+moving the initial slot to the end is an even cyclic rotation. All these computations are integer
+or finite-field equalities. By primitivity and multiplicity one, a nonzero entry suffices for
+every nonzero primitive in that degree.
+
+This recurrence will also serve to compare the two normalizations
+in degree 27. To reach degrees 35 and 39 we first reduce the size of the
+tensor products.
+
+\section{Lowering strings over a prime field}\label{sec:short}
+
+Work over $K=\mathbb F_p$ with $p$ odd. A string $S_a$, $1\le a\le p$, has basis
+$v_0,\ldots,v_{a-1}$ of integer weights $a-1-2i$ and lowering $Fv_i=(i+1)v_{i+1}$, with zero last
+image. In the finite-field calculation the letter $F$ denotes a lowering operator. All maps
+preserve integer weights and commute with lowering. On tensors use the sum of the two lowerings.
+Its $p$th power is zero if both individual $p$th powers are zero.
+
+\begin{lemma}[Removal of free chains]\label{th:free}
+In such graded spaces with $F^p=0$, chains of length $p$, including arbitrary weight shifts of
+them, can be dropped when evaluating a trace of compositions and tensor products. Among the
+centered strings $S_a$, $a<p$, maps between distinct lengths vanish, and endomorphisms are scalar.
+\end{lemma}
+
+\begin{proof} Call a sum of length-$p$ chains free. As a module over $K[F]/F^p$ each such chain is
+free of rank one. Its tensor product with any graded space satisfying $F^p=0$ stays free. On
+$K[x]/x^p\otimes U$ the change of basis from $x^j\otimes u$ to $(x+F_U)^j(1\otimes u)$ is
+triangular with unit diagonal and respects the grades. The power at $j=p$ is zero by the binomial
+theorem in characteristic $p$. Thus maps factoring through free spaces form an ideal under
+composition, addition and tensor product. The trace of any endomorphism of a free space commuting
+with $F$ is zero. Each diagonal block on a chain has constant diagonal, counted $p$ times. By
+cyclicity any endomorphism factoring through a free space has trace zero as well. Consequently one
+may work modulo that ideal, including at intermediate steps, and the resulting trace is exact in
+$K$.
+
+A map $S_a\to S_b$ is determined by its top vector. If $a>b$ the top weight is absent. If $a<b$
+and the weight exists, it has index $(b-a)/2$ and more than $a$ positions left counting itself,
+impossible since $F^a$ kills the source. Equal lengths give scalars, and their identities survive
+since the traces $a$ are units.
+\end{proof}
+
+The spaces below are sums of centered short strings and free spaces. So are their direct summands.
+To see this use graded Jordan decomposition, choosing homogeneous chain tops in the usual
+nilpotent Jordan procedure. The number of chains containing a fixed interval of weights in steps
+of two is the rank of the corresponding power of $F$ between the endpoints. Taking differences at
+the two ends determines chain multiplicities uniquely. Thus a direct summand cannot introduce a
+new chain type. After dropping free spaces an idempotent splits as a matrix on
+each multiplicity space. We call the part of a map on copies of
+$S_a$ its length-$a$ channel.
+
+\subsection{Splitting the representation}\label{sec:shortV}
+
+For a test representation $V$ write $H$ for the list of integer $h$-weights and $F=\rho(f)$
+reduced modulo $p$. We verify $F^p=0$. For each $a<p$ take top candidates $z$ of weight $a-1$
+killed by $\rho(e)$ and $F^a$. On the dual side take functionals $l$ supported at weight $1-a$
+with $l F^a=0$. Pair by $l F^{a-1}z$ and keep dual bases of the nondegenerate part of this
+pairing. The inclusion $I$ sends $v_j$ to $F^jz/j!$ and the first row of the projection is $P=l
+F^{a-1}$, normalized by $Pz=1$. The other rows are $j!\,l F^{a-1-j}$, so this is a graded
+projection commuting with $F$. The pairing and Lemma~\ref{th:free} give a splitting. Completeness
+of the retained list $D$ is checked by
+\begin{equation}\label{eq:split}
+\sum_{a\in D} a + p\,\operatorname{rank} F^{p-1}=\dim V.
+\end{equation}
+Every chain contributing to the rank has length $p$. This test avoids assuming semisimplicity in
+characteristic $p$.
+
+For reproducibility, list lengths in increasing order. In a nullspace
+calculation use leftmost pivots and set the free coordinates in turn
+to the consecutive coordinate vectors. Process the candidate top vectors
+in reverse order. Pair each with the first remaining row giving a
+nonzero value, normalize the row and clear both pairings from the
+remaining candidates. Discard an unpaired candidate. We use Cartan
+vectors first, then negatives in reverse positive-root order, then
+positive roots in the adjoint model. In the small models we use the
+discovery order of Section~\ref{sec:rootdata}.
+
+\subsection{Two strings}
+
+For $a,b<p$ define
+\[
+\mathcal F(a,b)=\{|a-b|+1, |a-b|+3,\ldots,\min(a+b,2p-a-b)-1\}.
+\]
+
+\begin{lemma}[Two strings]\label{th:tensor}
+Modulo free spaces, $S_a\otimes S_b$ is the sum of one $S_c$ for each $c\in\mathcal F(a,b)$.
+\end{lemma}
+
+\begin{proof}[Proof with coordinates] Write $r=(a+b-c-1)/2$. The inclusions $I_{ab}^c$ have top
+\begin{equation}\label{eq:top}
+\sum_{i=0}^r u_i v_i\otimes v_{r-i},\qquad
+ u_0=1,\qquad u_{i+1}=-u_i\frac{b-r+i}{a-1-i}.
+\end{equation}
+These are highest vectors for the raising map $v_i\mapsto(a-i)v_{i-1}$ in length $a$ ($v_{-1}=0$), with
+analogous conventions in all lengths. Take their divided lowerings. The identity that the $c$th
+lowering vanishes follows already over $\mathbb Q$ from the highest weight $c-1$ and reduces here.
+On weight $c-1$ the first row of the projection $P_{ab}^c$ is
+\begin{equation}\label{eq:proj}
+q_i=\frac{(-1)^i\binom ri}{\sum_{j=0}^r(-1)^j\binom rj u_j}.
+\end{equation}
+It kills the image of $F$ by the binomial recurrence. To evaluate the denominator, the recurrence gives
+$u_j=(-1)^j\binom{b-r+j-1}{j}/\binom{a-1}{j}$.
+Multiplying the denominator by $\binom{a-1}{r}$ gives
+\[
+ \sum_{j=0}^r \binom{a-1-j}{r-j}\binom{b-r+j-1}{j}
+ = [z^r](1+z)^{a-1}\left(1-\frac{z}{1+z}\right)^{r-b}
+ = \binom{a+b-r-1}{r}.
+\]
+Thus the denominator is $\binom{a+b-r-1}{r}/\binom{a-1}{r}$. It is a unit since
+$r\ge a+b-p$ and $r<\min(a,b)$. Over $\mathbb Q$ this normalized row is the top of the ordinary
+equivariant projection by the two-string decomposition. Its row $j$ is the top row applied after
+$j$ raisings and divided by $(c-1)(c-2)\cdots(c-j)$. These are unit divisions. Thus the full
+projections exist after reduction and split the indicated inclusions.
+
+For the complement, in $K[X,Y]/(X^a,Y^b)$ use rescaled monomials so that $F$ is multiplication by
+$X+Y$. If $a+b>p$, the vectors $(X+Y)^{p-1}X^i$, $0\le i<a+b-p$, are nonzero of distinct degrees.
+The monomial with $Y$-degree $b-1$ survives. Hence there are at least $a+b-p$ free chains. The
+dimension left by the displayed short strings is $p\max(0,a+b-p)$ by summing the arithmetic
+progression. This gives exactly the claimed decomposition.
+\end{proof}
+
+\subsection{Change of parentheses and interchange}
+
+The following two scalars suffice. A parenthesis with subscript means coupling by \eqref{eq:top},
+starting at the outside and expanding inwards. Indices denote dimensions. We call a triple
+$(a,b,c)$ admissible if $c\in\mathcal F(a,b)$. Only admissible triples from Lemma~\ref{th:tensor}
+are used.
+
+\begin{itemize}
+\item $R(x,y,z,t,a,b)$ is the coefficient from $(x\,(y\,z)_a)_t$ to $((x\,y)_b\,z)_t$.
+\item $C(x,y,z,t,a,b)$ is the coefficient from $((x\,y)_a\,z)_t$ to $((x\,z)_b\,y)_t$ after
+interchanging the last two factors.
+\end{itemize}
+
+Expand the source top vector, apply the first row \eqref{eq:proj} to the target's inner pair, and
+read the remaining coordinate at index $(b+z-t-1)/2$ for $R$ or $(b+y-t-1)/2$ for $C$. For this
+extraction, first work over $\mathbb Q$. The source top and the full inner projection of
+Lemma~\ref{th:tensor} are ordinary $\mathfrak{sl}_2$ intertwiners. After the projection the top
+vector is therefore a multiple of the unique highest vector of weight $t-1$ in the two remaining
+strings. Its first coordinate gives the multiplier by \eqref{eq:top}. All the maps in this
+equality have denominators prime to $p$. Reducing the equality proves the coordinate rule even if
+the remaining tensor product has free summands. Equivalently one could apply both full target
+projections. When composing such changes of basis in the quotient, any intervening free space
+makes a zero contribution by Lemma~\ref{th:free}.
+
+For explicit arithmetic, write $L_{ab}^c(n,i)$ for the coefficient at $(i,n+r-i)$ in divided
+lowering $n$ of \eqref{eq:top}, zero out of bounds. Its initial row is $u_i$ and
+\[
+n L_{ab}^c(n,i)=iL_{ab}^c(n-1,i-1)+(n+r-i)L_{ab}^c(n-1,i).
+\]
+With superscripts on $u,q$ indicating the three lengths and $r_{ab}^c=(a+b-c-1)/2$, this gives
+\begin{equation}\label{eq:changes}
+\begin{aligned}
+ R(x,y,z,t,a,b)&=\sum_i u_i^{xa,t} q_i^{xy,b}
+ L_{yz}^a(r_{xa}^t-i,r_{xy}^b-i),\\
+ C(x,y,z,t,a,b)&=\sum_i q_i^{xz,b} u_{n_i}^{az,t} L_{xy}^a(n_i,i),
+ \qquad n_i=i+r_{by}^t-r_{xy}^a .
+\end{aligned}
+\end{equation}
+Out-of-range terms are omitted. These are the functions \texttt{shift} and \texttt{cross} in the
+verifier.
+
+\section{Recursion on the alternating line}\label{sec:alternating}
+
+Fix $W=S_d$ with $d<p$. Map its basis vector $v_i$ to $B_i=\rho(w_i)$ using the Taylor list
+of Section~\ref{sec:lists}. Let
+\[
+ \mathcal A_k=\frac1{k!}\sum_{\sigma\in S_k}
+ \operatorname{sgn}(\sigma)\,\sigma
+ \quad\text{on } W^{\otimes k}.
+\]
+Its image is a copy of $\Lambda^k W$. It exists through $k=d$ and is a graded map commuting with
+$F$. In this section all direct sums of short strings describe objects after removal of free
+spaces.
+
+\subsection{Multiplicities from the ordinary character}\label{sec:ranks}
+
+Let $\chi_a(z)=z^{a-1}+z^{a-3}+\cdots+z^{1-a}$. Compute
+\[
+[u^k]\prod_{i=0}^{d-1}(1+u z^{d-1-2i})
+    =\sum_{b\ge1} m_b\chi_b(z).
+\]
+Here $m_b$ is the coefficient at weight $b-1$ minus the one at $b+1$. Work over the
+\emph{integers} for this character calculation. Reduce modulo $\chi_p$ in the Laurent polynomial
+ring. This kills every shifted free chain. Since
+$z^{2p}-1=z^{p-1}(z^2-1)\chi_p(z)$, the string characters fold with period $2p$, with
+$\chi_{2p-b}\equiv-\chi_b$ and $\chi_0=\chi_p=0$ in this calculation. The period assertion follows
+also by subtracting the geometric sums for $\chi_{b+2p}$ and $\chi_b$, or using
+$\chi_{b+p}=z^p\chi_b+z^{-b}\chi_p$.
+
+Summing the signed multiplicities gives integers $m_{k,a}$ at $1\le a<p$. These are exactly the
+surviving multiplicities. Indeed by Lemma~\ref{th:tensor} and the direct summand observation,
+$\mathcal A_k$ leaves only centered short strings and free chains. The $\chi_a$ for $a<p$ are
+independent modulo $\chi_p$. A nonzero linear combination has Laurent width at most $2p-4$,
+whereas any nonzero multiple of $\chi_p$ has width at least $2p-2$. Comparing highest powers then
+gives independence. This proves the ranks used for elimination without any modular rank guess.
+
+\subsection{The normalized projector}
+
+Use $\Lambda^1W=W$. At level $k$ split the inclusion of $\Lambda^k W$ in $\Lambda^{k-1}W\otimes W$
+by matrices $J_k$ and $Q_k$ on multiplicities. More precisely $J_k[t,a]$ has $m_{k-1,a}$ rows and
+$m_{k,t}$ columns. It describes inclusion of the length-$t$ copies in the length-$t$ channel of
+$S_a\otimes W$ using \eqref{eq:top}. The projection $Q_k[t,a]$ has the transposed size. At level 1
+both matrices for $[d,1]$ are $(1)$. For a fixed $t$ order the admissible $a$ increasingly, then
+the copies in their order of construction.
+
+Let $B=\mathcal A_{k-1}\otimes 1$ and $s$ exchange positions $k-1,k$. On the image of $B$ we have
+\begin{equation}\label{eq:sandwich}
+\mathcal A_k=\frac{1}{k}\big(1-(k-1) B s B\big).
+\end{equation}
+To see this take cosets of the subgroup fixing the last position, with representatives the
+identity and its $k-1$ transpositions with that position. Sandwiching by $B$ makes all the
+transpositions equal because conjugation inside the first $k-1$ positions contributes two
+identical signs.
+
+In the length-$t$ channel, the matrix $M$ of \eqref{eq:sandwich} has blocks with row label $b$,
+column label $a$ given by
+\begin{equation}\label{eq:M}
+M_{ba}=\frac{\delta_{ba}}{k}\,1+
+ \left(\frac1k-1\right)\sum_c
+ C(c,d,d,t,a,b)\,Q_{k-1}[b,c]\,J_{k-1}[a,c].
+\end{equation}
+The identity block occurs only for $b=a$. Absent couplings contribute zero. In fact one opens up
+the preceding inclusion, interchanges the two letters by \eqref{eq:changes}, and projects back
+onto the preceding exterior power. This proves \eqref{eq:M}, including the order of the two
+matrices. The projector is idempotent and its rank is $m_{k,t}$ by Section~\ref{sec:ranks}.
+
+For complete normalization, scan the rows of $M$ in order. Clear all previous pivot columns in
+order of discovery. Keep a nonzero row, dividing it by its leftmost nonzero entry. Stop at
+$m_{k,t}$ pivots. Clear these pivots above as well, retaining discovery order. Write $Q$ for the
+resulting rows and $J$ for the \emph{original columns of $M$} at the pivot indices in that order.
+Every row of $M$ is in the span of $Q$ and its coordinates are its entries at the pivots, so
+$M=JQ$. As $M^2=M$ and both factors have full rank, $QJ=1$. The row blocks of $J$ and column
+blocks of $Q$ give $J_k[t,b]$ and $Q_k[t,b]$. Zero-rank channels are omitted. In the last degree
+there is exactly one copy of $S_1$.
+
+\subsection{Applying the letters}
+
+Let the retained lengths of $V$ be $D_j$, with inclusions $I_j$ and top projection rows $P_j$ as
+in Section~\ref{sec:shortV}. The elementary map
+\[
+V\otimes W\longrightarrow V,\qquad v\otimes v_i\longmapsto B_i v
+\]
+is graded and commutes with $F$ because $[F,B_i]=(i+1)B_{i+1}$. For $D_l\in\mathcal F(D_j,d)$ its
+entry from $j$ to $l$ is
+\begin{equation}\label{eq:elementary}
+U_{lj}=\sum_{i=0}^r u_i^{D_j d,D_l}\,
+ P_l B_{r-i} I_j(v_i),\qquad r=r_{D_j d}^{D_l}.
+\end{equation}
+All other entries are zero. This is just \eqref{eq:top} applied to the elementary map.
+
+Write $T_k(j,l,a)$ for the row of coefficients, one per length-$a$ copy in $\Lambda^k W$, from the
+$D_l$ channel of $S_{D_j}\otimes S_a$ to the $l$th output. Initialize $T_1(j,l,d)=(U_{lj})$.
+Extend the product by applying the last tensor argument on the left of the matrix word. For
+$D_t\in\mathcal F(D_j,b)$ use
+\begin{equation}\label{eq:words}
+T_k(j,t,b)=\sum_{l,a} U_{tl}\,
+ R(D_j,a,d,D_t,b,D_l)\ T_{k-1}(j,l,a)\,J_k[b,a].
+\end{equation}
+Again only admissible terms occur. Indeed the new inclusion first couples $a$ and $d$ to $b$.
+Changing parentheses by \eqref{eq:changes} exposes the previous output $D_l$, after which
+\eqref{eq:elementary} applies. This proves \eqref{eq:words} by induction.
+
+\begin{proposition}[Trace criterion]\label{th:cert}
+For the chosen matrices set
+\begin{equation}\label{eq:tau}
+\tau=\sum_j D_j\,T_d(j,j,1).
+\end{equation}
+If $\tau\ne0$ in $K$, then $\Omega_d$ is nonzero on the characteristic-zero principal copy from
+Section~\ref{sec:lists}.
+\end{proposition}
+
+\begin{proof} In the quotient of Lemma~\ref{th:free}, the product of the successive split
+inclusions identifies $S_1$ with the top alternating line. To interpret this before passage to the
+quotient, lift each elementary inclusion by \eqref{eq:top}, take the matrix combinations $J_k$,
+and compose down to $W^{\otimes d}$. Apply the actual projector $\mathcal A_d$ to the resulting
+tensor. Its class is unchanged by \eqref{eq:sandwich}--\eqref{eq:M} and is nonzero because the
+projections split the inclusions. This gives a nonzero vector $v$ in the actual one-dimensional
+alternating image. The product map on this vector has ordinary trace \eqref{eq:tau} by
+Lemma~\ref{th:free}. If $v=\lambda\mathcal A_d(v_0\otimes\cdots\otimes v_{d-1})$, then
+\begin{equation}\label{eq:orientation}
+\tau=\lambda\,(-1)^m\,\Omega_d(w_0,\ldots,w_{d-1})/(d-1)! .
+\end{equation}
+The sign is that of reversing the $d$ letters. Thus $\tau$ is an exact residue in a specified
+orientation. Its scale relative to the ordered Taylor list depends only on $(d,p)$ and the pivot
+rule, and is a unit. In particular this is a valid normalization for comparing representations on
+the same list. The rational Taylor matrices are integral at $p$, so their characteristic-zero
+cyclic trace cannot vanish if \eqref{eq:tau} is nonzero.
+\end{proof}
+
+\section{Composite certificates and the exceptional theorem}\label{sec:cert}
+
+Apply the construction of \eqref{eq:split}--\eqref{eq:tau}. In each row $D$ is the list of short
+lengths in the test representation. The vector in the next column lists the diagonal scalars
+before multiplication by these lengths. All entries are ordinary residue representatives.
+
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}lrrrllr@{}}\hline
+Algebra & $d$ & $\dim V$ & $p$ & $D$ & $T_d(j,j,1)$ & $\tau$\\ \hline
+$E_6$ & $9$ & $27$ & $43$ & $1, 9, 17$ & $0, 20, 27$ & $37$\\
+$E_6$ & $15$ & $27$ & $43$ & $1, 9, 17$ & $0, 25, 16$ & $24$\\
+$E_7$ & $15$ & $56$ & $43$ & $10, 18, 28$ & $15, 42, 34$ & $9$\\
+$E_8$ & $15$ & $248$ & $43$ & $3, 15, 23, 35$ & $19, 16, 37, 20$ & $42$\\
+$E_7$ & $27$ & $133$ & $29$ & $3, 11, 15, 19, 27$ & $0, 0, 27, 0, 0$ & $28$\\
+$E_7$ & $27$ & $56$ & $29$ & $10, 18, 28$ & $0, 0, 0$ & $0$\\
+$E_7$ & $35$ & $56$ & $37$ & $10, 18, 28$ & $0, 4, 0$ & $35$\\
+$E_7$ & $35$ & $133$ & $37$ & $3, 11, 15, 19, 23, 27, 35$ & $0, 0, 0, 33, 0, 0, 0$ & $35$\\
+$E_8$ & $35$ & $248$ & $43$ & $3, 15, 23, 35$ & $4, 20, 10, 25$ & $41$\\
+$E_8$ & $39$ & $248$ & $47$ & $3, 15, 23, 27, 39$ & $16, 8, 45, 25, 5$ & $5$\\
+\hline\end{tabular}
+\end{center}
+
+For example, for the last row the retained dimension is 107 and the omitted dimension is
+$3\cdot47$. The trace is
+\[
+3\cdot16+15\cdot8+23\cdot45+27\cdot25+39\cdot5=2073\equiv5\pmod{47}.
+\]
+For $E_8$ in degree 35 the retained dimension is 76 and $4\cdot43$ is omitted. In the 56 at 37 no
+dimension is omitted. All the intermediate exterior powers have just one surviving string each.
+
+To give small intermediate checks, the next table specifies all nonzero transitions
+\eqref{eq:elementary} for these three computations. The source and destination are labeled by
+lengths. Each ordered pair in the last column gives destination and coefficient. The choices of
+highest vectors in $V$ can rescale off-diagonal entries, so the script fixes bases by elimination
+in the stated ordering. The diagonal scalars at the end are independent of those rescalings.
+
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}lrl@{}}\hline
+$(\dim V,d,p)$ & Source & Pairs\\ \hline
+$(56,35,37)$ & $10$ & $(28,17)$\\
+ & $18$ & $(18,27)$\\
+ & $28$ & $(10,15)$\\
+$(248,35,43)$ & $3$ & $(35,33)$\\
+ & $15$ & $(23,42), (35,31)$\\
+ & $23$ & $(15,25), (23,4)$\\
+ & $35$ & $(3,10), (15,7)$\\
+$(248,39,47)$ & $3$ & $(39,39)$\\
+ & $15$ & $(27,25), (39,36)$\\
+ & $23$ & $(23,44), (27,3)$\\
+ & $27$ & $(15,4), (23,31), (27,2)$\\
+ & $39$ & $(3,12), (15,41)$\\
+\hline\end{tabular}
+\end{center}
+
+The sums $\sum_{k=0}^d\sum_a m_{k,a}$ for the three pairs $(d,p)=(35,37),(35,43),(39,47)$ are
+$36,21558,39944$. The respective maxima of $m_{k,a}$ are $1,128,198$. The first four rows and the
+last four rows of the first table give the claimed evaluations directly by
+Proposition~\ref{th:cert}. For the smaller examples we can compare the Taylor list with
+Section~\ref{sec:direct} using the same subset recurrence at 43.
+In the order of the first four rows the Taylor cyclic values are
+$15,9,41,5$. The respective ratios $\tau/\Omega_d$ are $34,17,17,17$
+in $\mathbb F_{43}$, as expected from the independence of
+\eqref{eq:orientation} from the representation. We next use that
+independence in degree 27.
+
+\subsection{Degree 27 by projection to the embedded subalgebra}\label{sec:projection}
+
+Delete node 7 of $E_8$ to get $E_7$ on nodes $1,\ldots,6,8$. The inherited order preserves the
+bracket signs. The weights on these seven coroots give
+\[
+248|_{E_7}=133\oplus 2\cdot56\oplus3\cdot1.
+\]
+The verifier compares the full weight multisets. Equality of characters and complete reducibility
+give the characteristic-zero representation identity. The corresponding equality of trace forms
+can therefore be reduced on the integral-at-29 list, without requiring this decomposition of
+lattices over the residue field.
+
+Grade the ambient algebra by the simple-root coefficient at node 7. In its height-13 highest
+vector the nonzero coefficients are
+\[
+-x_{12222211}-2x_{12321112}+x_{12322102}-x_{12322111}+x_{12332101}.
+\]
+All have nonnegative grade, and the grade-zero projection is the $E_7$ highest vector
+$x_{1232212}+x_{1233211}$. The seventh coefficient of $f$ is 58. Upon deletion the others agree
+modulo 29 with the seven coefficients in Section~\ref{sec:roots}. Consequently all 27 Taylor
+vectors of $E_8$ reduce into nonnegative grades and their grade-zero parts are precisely the $E_7$
+Taylor vectors, by induction using division by $1,\ldots,26$. The Cartan member has no extraneous
+$H_7$ component. The program also compares every coordinate directly.
+
+A homogeneous adjoint matrix shifts integer grade by its own grade. A word of nonzero total grade
+has zero trace. Thus every term using a positive grade disappears. On the same normalized
+alternating line, the restricted trace gives
+\[
+\tau_{248}^{E_8}\equiv \tau_{133}^{E_7}+2\tau_{56}^{E_7}
+                   \equiv28+2\cdot0=28\pmod{29}.
+\]
+Here one may simply apply the multilinear identity on the ordered strings and then multiply both
+sides by the common unit in \eqref{eq:orientation}. No short-string decomposition of the ambient
+248 at 29 is needed. The adjoint row also proves the $E_7$ assertion by itself.
+
+\subsection{Fixed subalgebras and conclusion}\label{sec:fold}
+
+Use the pinned order-three symmetry on $D_4$ cycling $1,3,4$ and the order-two symmetry on $E_6$
+reversing $1,\ldots,5$ and fixing 6. They fix the triple since the $c_i$ are constant on orbits.
+The fixed diagrams are $G_2$ and $F_4$ as in the Bushek--Kumar reduction \cite{BK}. Here is a
+direct finite check of the identifications. The sums of the simple raising and lowering generators
+on each node orbit have Cartan matrices
+\[
+\begin{pmatrix}2&-3\\-1&2\end{pmatrix},
+\qquad
+\begin{pmatrix}2&-1&0&0\\-1&2&-2&0\\0&-1&2&-1\\0&0&-1&2\end{pmatrix}
+\]
+in the orbit orders $(134,2)$ and $(15,24,3,6)$, respectively. They satisfy the Serre relations,
+giving injections by simplicity. Extending the permutations of the pinned generators by brackets
+gives signed permutations $\sigma$ on the root basis. For order $b$ the trace of
+$(I+\cdots+\sigma^{b-1})/b$ at height $j$ is
+\[
+\#\{m\in S: m\ge |j|\},\qquad
+S=\{1,5\}\ \text{or}\ \{1,5,7,11\},
+\]
+as checked directly in the script. The dimensions sum to 14 and 52, exhausting the fixed spaces.
+The fixed triple is principal by the count of highest lines. Each required ambient highest line is
+unique and fixed. Thus the very same strings evaluate nontrivially inside the fixed algebras, and
+restriction of the trace remains primitive.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{th:exceptional}]
+For $E_6,E_7,E_8$ the evaluation in Section~\ref{sec:prime} gives
+every prime degree. In the composite table the 27-dimensional
+representation settles degrees 9 and 15 for $E_6$. For $E_7$ use
+the 56 in degrees 15 and 35 and the 133 in degree 27. For $E_8$ the
+adjoint gives $42$ in degree 15, $41$ in degree 35 and $5$ in degree 39
+at the listed primes. Its degree-27 value is $28$ modulo 29 by
+Section~\ref{sec:projection}. In particular both higher-degree
+calculations for $E_8$ use the ambient principal triple throughout.
+The foldings give degrees $3,11$ for $G_2$ and $3,11,15,23$ for $F_4$.
+Each nonzero residue proves a characteristic-zero nonvanishing by
+Lemma~\ref{th:prime} or Proposition~\ref{th:cert}. The cubic values
+are exact. Primitivity and multiplicity one now give the assertion for
+every nonzero primitive in all $2+4+6+7+8=27$ cases.
+\end{proof}
+
+\section{A second calculation in degree 27}\label{sec:precision}
+
+The zero in the 56-dimensional row modulo 29 hides a nonzero second
+digit. We compute it by a different method and use the index of a
+restricted trace polynomial to recover the ambient value. In this
+section we use the content-one list $G_i$ and $B_i=\rho(G_i)$.
+
+\subsection{Two columns in the minuscule representation}\label{sec:columns}
+
+\begin{proposition}\label{th:columns}
+On the $E_7$ string for $m=13$,
+\[
+\Omega_{27}^{56}(G_0,\ldots,G_{26})\equiv 783=27\cdot29
+ \pmod{29^2}.
+\]
+\end{proposition}
+
+\begin{proof} Order the minuscule weights by breadth-first discovery from the specified highest
+weight, processing the possible moves at each weight in increasing node order. Number the basis
+vectors from 0. The principal decomposition of the 56 is $L_{27}\oplus L_{17}\oplus L_9$ by weight
+counts. At $m=13,17$ the highest matrices have respective ranks 20 and 12, and their squares have
+ranks 2 and 0. For comparison, the ranks of successive nonzero powers of the corresponding highest
+matrix on the adjoint representation of $E_8$ are $(154,77,28,7)$ for $m=13$, $(128,44,8)$ for
+$m=17$ and $(112,31,2)$ for $m=19$. These are integer elimination calculations. Thus even a
+factorization through the image of the highest matrix still involves substantial dimensions in
+$E_8$. For degree 27 in $E_7$ we can reduce the number of input vectors further using the
+alternating product's symmetry.
+
+Write $B_i=\rho(G_i)$ and $S=\operatorname{St}_{26}(B_0,\ldots,B_{25})$. Its possible entries
+$S_{ij}$ satisfy $h_i-h_j=26$ in terms of the diagonal eigenvalues. There are 54. Further,
+$[\rho(e),S]=0$ because raising any letter repeats an earlier one. Denote the opposite weight
+index by $i^*$. The alternating form with matrix
+\[
+Jv_i=(-1)^{(27-h_i)/2}v_{i^*}
+\]
+is invariant, since opposite simple arrows have coefficient one and adjacent signs differ.
+Equivalently $B_i^tJ=-JB_i$, checked on all basis matrices. Reversal of 26 factors contributes the
+sign $(-1)^{13}$. Thus $S^tJ=-JS$ and the weight condition gives
+\[
+S_{ij}=S_{j^*i^*}.
+\]
+The commutation and reflection equations together have 49 unit pivots modulo 841. Adjoining the
+six entries below gives 54 unit pivots. This is elimination over the residue ring with only
+invertible pivots. All equations, including the redundant ones, are checked afterwards.
+
+The two columns of weight $-17$ have indices $49,50$. The rows of weight 9 have indices
+$13,14,15$. In these orders the computed submatrix is
+\[
+S_{\{13,14,15\},\{49,50\}}\equiv
+ \begin{pmatrix}373&644\\429&445\\210&422\end{pmatrix}
+ \pmod{841}.
+\]
+For reproduction use \eqref{eq:subset} with initial matrix the two coordinate columns instead of
+$B_0$ and with label set $\{0,\ldots,25\}$. Each subset $I$ has a single possible output weight
+$-17+2\sum_{i\in I}(13-i)$, of multiplicity at most three. Entries outside the weight range are
+zero. The final contraction $\sum_{i,j}S_{ij}(B_{26})_{ji}$ gives the stated residue. No
+assumption on the multiplicity of $L_{26}$ in the full endomorphism space is needed.
+\end{proof}
+
+Here are details of the integer implementation. Set $R=2^{26}$. Encode the two current columns by
+$\sum_{a,t}v_{at}R^{2a+t}$, with $0\le a<3$ and $t=0,1$. Encode a signed transition matrix by
+$\sum_{b,a}M_{ba}R^{2(2+3b-a)}$, taking each signed coefficient modulo 841 in $[0,840]$. In the
+sum of products read digits $2(2+3b)+t$. Only a matching intermediate index contributes to such a
+digit. Every digit including unused ones is bounded by $26\cdot3\cdot840^2<2^{26}$. The code
+reorders the labels by increasing $|i-13|$, breaking ties by $i$, and restores the permutation
+sign. Splitting a mask into low and high bits only caches the predecessor addresses and signs.
+Deleting a high index counts also the parity of the low mask. This evaluates two columns together
+in a single subset pass.
+
+\subsection{Trace polynomials and their restriction indices}\label{sec:ratio}
+
+\begin{proposition}\label{th:ratio}
+In the same normalization on $E_8$,
+\[
+\Omega_{27}^{248}(G_0,\ldots,G_{26})\equiv1\pmod{29}.
+\]
+\end{proposition}
+
+\begin{proof} Deleting vertex 7 from the numbering of Section~\ref{sec:roots} leaves the $E_7$
+diagram on $1,\ldots,6,8$. The order of the vertices is preserved, so the signs on its root
+vectors agree. The ambient principal triple need not lie in this subalgebra. We will restrict the
+trace polynomial in characteristic zero and separately compare the strings after reduction.
+
+Let $P_j$ be $\operatorname{tr}_{56}(X^j)$ on $E_7$, and $R_j$ the restriction of
+$\operatorname{tr}_{248}(X^j)$. For a weight multiset $\mathcal W$ on the seven coroots write
+\[
+J_j(\mathcal W)=\sum_{w\in\mathcal W}w\,(w\cdot c)^{j-1},
+ \qquad c=(34,66,96,75,52,27,49).
+\]
+This is the row of partial derivatives divided by $j$. Use the weights of Section~\ref{sec:roots}
+for $P$, and for $R$ use all 240 roots restricted to the seven coroots and eight zero weights. The
+determinant of the $P$ rows in degree order $2,6,8,10,12,14,18$ is
+\[
+-2^{124}3^{31}5^{12}7^7 11^4 13^2\cdot17\cdot29\cdot1229.
+\]
+In particular these polynomials are algebraically independent. By Chevalley restriction the
+polynomial algebra of invariants has precisely these generator degrees. Equality of the graded
+dimensions therefore makes the $P_j$ a generating set. This also checks indecomposability in
+degrees 14 and 18.
+
+Replacing just row $j$ by its $R$ counterpart gives determinant ratios
+\[
+\begin{array}{c|cc}
+ j &14&18\\\hline
+ \text{ratio}&600/29&-109200/1229 .
+ \end{array}
+\]
+Indeed these rational numbers are obtained by solving for the new row in the old basis. In the
+homogeneous expansion of $R_j$ the coefficient of $P_j$ is constant and every other term is a
+polynomial in lower-degree generators. Its differential contributes only lower rows. This proves
+that the ratios are the indecomposable coefficients.
+
+To pass to alternating forms, choose a basis $X_i$ of $E_7$, let $\xi_i$ be its dual
+exterior generators and put $Z=\sum_i\xi_i X_i$. In any representation
+\[
+ Z^2=\sum_{i<k}\xi_i\xi_k[X_i,X_k]
+\]
+has commuting even coefficients. Cyclic movement of one odd factor past $2j-1$ others
+gives $\operatorname{tr}(Z^{2j})=0$. Since the trace polynomials generate, every homogeneous
+invariant of positive degree vanishes at $Z^2$. The differential of a product of two such
+invariants at $Z^2$ therefore vanishes on $Z$. For a trace polynomial of degree $j$ this
+differential on $Z$ is $j\operatorname{tr}(Z^{2j-1})$. Evaluating the latter on an ordered
+list gives $j(2j-1)\Omega_{2j-1}$, with the same factor in both representations.
+The determinant ratios thus apply to the cyclic forms. In particular on the integral $E_7$ list,
+\[
+29\,\Omega_{27}^{248}|_{E_7}=600\,\Omega_{27}^{56}.
+\]
+This is a characteristic-zero identity. Since $\Omega_{27}^{56}\equiv783\pmod{841}$ on that list,
+the restricted value is $600\cdot27$ modulo 29. Directly working at precision 29 on the right
+would lose this information.
+
+Finally grade $E_8$ by the coefficient of the seventh simple root. In the integral $E_8$ list for
+$m=13$, every negative-grade component is divisible by 29. The coefficient on $H_7$ in the Cartan
+member is also divisible by 29. The grade-zero components modulo 29 are scalar multiples of the
+corresponding $E_7$ list, with consecutive multipliers in order
+\[
+\underbrace{1,\ldots,1}_{4},\quad
+ 24,24,\quad20,20,\quad
+ \underbrace{27,\ldots,27}_{4},\quad
+ \underbrace{25,\ldots,25}_{4},\quad
+ \underbrace{27,\ldots,27}_{11}.
+\]
+These are direct coordinate comparisons using only the integral lowering and positive gcd of
+Section~\ref{sec:lists}. A product of homogeneous adjoint matrices of nonzero total grade has zero
+trace since it changes grade. After reduction, every term with a positive grade must therefore
+drop out. The multiplier product is 21 modulo 29, giving
+\[
+21\cdot600\cdot27\equiv1\pmod{29}.
+\]
+This proves the assertion.
+\end{proof}
+
+The two normalizations now agree numerically. The products in
+\eqref{eq:change} are $4$ for $E_7$ and $14$ for $E_8$ modulo 29.
+Their ratio is $21$. The restricted 248 has cyclic value $18$ on
+the content-one list. Thus $4\cdot18=14\cdot1$ in $\mathbb F_{29}$.
+The value $28$ on the normalized alternating line is twice this
+common Taylor value, in accord with \eqref{eq:orientation}.
+In degree 35 the ratio $-109200/1229$ reduces to $3$ modulo 37, so
+subtracting two copies of the 56 predicts equal values for the 133
+and the 56, as in Section~\ref{sec:cert}. A polynomial restriction
+coefficient by itself does not identify the principal copies. In
+degree 35 the lowering coefficient $58$ is a unit at 43, so the
+grade-zero argument of Section~\ref{sec:projection} does not apply
+there.
+
+\subsection{When translation forces a zero residue}\label{sec:obstruction}
+
+For composite exterior degree the prime-degree method of
+Section~\ref{sec:trace} can give a forced zero. We prove this for the
+following cases on the content-one list.
+
+Let $d=kp$ with $p$ an odd prime and $k>1$ odd. Set $Y=\rho(f)$ and use the integral exponential
+$U(t)=\exp(tY)$. Put $D_0=1$, $D_j$ the product of the first $j$ positive lowering divisors of
+Section~\ref{sec:lists}. In the integral basis $G_i$, conjugation has lower triangular matrix with
+entries
+\[
+t^{j-i}D_j/(D_i(j-i)!)\qquad (j\ge i).
+\]
+Suppose these coefficients are integral at $p$ and modulo $p$ the matrix is block diagonal in
+consecutive blocks of size $p$, with all coefficients in the first column of each block nonzero.
+These statements are exact integer checks for the following rows.
+
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}lrl@{}}\hline
+Algebra & $d$ & Divisors $p$ tested\\ \hline
+$E_6$ & $9$ & $3$\\
+$E_6,E_7,E_8$ & $15$ & $3, 5$\\
+$E_7,E_8$ & $27$ & $3$\\
+$E_7,E_8$ & $35$ & $5, 7$\\
+$E_8$ & $39$ & $3, 13$\\
+\hline\end{tabular}
+\end{center}
+
+In the folded $F_4$ case use the $E_6$ row. Each orbit of $G_{jp}$ at parameters $t\in\mathbb F_p$
+now gives a basis of its block by Vandermonde. In this list translation by 1 acts freely on the
+labels and its sign is positive. As in Section~\ref{sec:trace} only translation-fixed cyclic
+orders survive. The successor of a fixed order commutes with translation and induces a single
+$k$-cycle of the blocks. Start in block 0 at parameter 0. During one circuit take parameter
+increments $a_1,\ldots,a_k$ with sum $b\ne0$ in the field. Repeat the circuit $p$ times. These are
+exactly the fixed orders, each counted once for its block cycle and increments.
+
+For fixed block order the sign is a constant times $b^{(p-1)/2}$. Indeed within each block the
+parameter list is an affine image of $0,\ldots,p-1$ of slope $b$. The translation contributes sign
+one and the dilation contributes $b^{(p-1)/2}$ in each of the odd number of blocks. If
+$j_1,\ldots,j_k$ give the block order, telescoping as in Section~\ref{sec:trace} gives the trace
+of $M^p$ for
+\[
+M=B_{j_1p}U(a_1)\cdots B_{j_kp}U(a_k).
+\]
+This is $\operatorname{tr}M$ over $\mathbb F_p$. By the original characteristic-zero weights,
+$\operatorname{tr}M$ is homogeneous of degree $\sum_{j=0}^{k-1}(m-jp)=k(p-1)/2$ or zero.
+Multiplication by the sign polynomial permits inclusion of $b=0$. The total degree $(k+1)(p-1)/2$
+is less than $k(p-1)$. In each monomial some variable therefore has degree less than $p-1$, and
+its sum over the field is zero. This proves the asserted divisibility of $\Omega_d$ on the
+primitive list.
+
+In degree 27 even using the full additive group of $\mathbb F_{27}$ on the Taylor list cannot
+repair the problem. A translation-fixed cyclic order would give a transitive successor in the
+centralizer of the regular translation group. Such a successor is itself a translation, of order
+at most 3. Thus all cyclic-order orbits have size divisible by 3. The determinant of the
+evaluation matrix is a unit, but the Taylor alternation vanishes. Indeed in each composite row
+above the coefficient $D_p/p!$ is already divisible by $p$.
+
+There is also a specific obstruction to repeating the degree-27 transfer at degree 35 with the
+same modulus. On both degree-35 strings, the integral conjugation matrix $U_W$ at parameter 1
+satisfies $(U_W-I)^{29}=0$ and $(U_W-I)^{28}\ne0$ modulo 29, as checked by the same triangular
+entries. Choose a cyclically permuted basis on the resulting size-29 Jordan block and a stable
+complement of dimension 6. In the full alternating trace, antisymmetrize the complementary slots
+first. Conjugation acts on these by determinant one. Cycling the 29 labels then acts freely on
+linear orders with unchanged sign and weight. The full trace vanishes modulo 29, and division by
+35 preserves that conclusion. In contrast to degree 27, the degree-18 determinant ratio in
+Section~\ref{sec:ratio} is integral at 29. None of these modular zeros implies vanishing in
+characteristic zero.
+
+\section{The classical scalar and its dimension polynomial}\label{sec:scalar}
+
+\paragraph{The principal string.} In dimension $n$ index a basis by $0\le j<n$ and put
+\[
+e v_j=v_{j-1},\qquad f v_j=(j+1)(n-1-j)v_{j+1},
+\qquad h v_j=(n-1-2j)v_j
+\]
+with zero boundary vectors. The relations follow on each basis vector. The single Jordan block
+makes the triple principal. Write
+\begin{equation}\label{eq:jordan}
+X(t)=\exp(tf)e^m\exp(-tf)=(e-th-t^2 f)^m
+=\sum_{i=0}^{2m} u_i t^i.
+\end{equation}
+
+Here $u_i=(\operatorname{ad} f)^i e^m/i!$ has integer entries. Its $h$-weight is $2(m-i)$ and
+$[e,u_i]=(2m-i+1)u_{i-1}$, with $u_{-1}=0$. The string spans $L_{2m}$, and these strings exhaust
+$\mathfrak{sl}_n$ as $m$ runs from 1 to $n-1$ by dimension. The centralizer of $e$ in all matrices
+consists of polynomials in $e$, as is seen by applying a commuting operator to the cyclic vector
+$v_{n-1}$. The alternating product omitting $u_{2m}$ commutes with $e$ by repetition of arguments
+and has weight $2m$. Therefore, as in \cite[Lemmas~2.6 and 2.8]{Jia},
+\begin{equation}\label{eq:scalar}
+\operatorname{St}_{2m}(u_0,\ldots,u_{2m-1})=c_m(n)e^m,\qquad c_m(n)\in\mathbb Z.
+\end{equation}
+
+Since $u_{2m}=(-1)^m f^m$, counting subsets of size $2m+1$ by their middle member gives
+\begin{equation}\label{eq:omega}
+\begin{aligned}
+\operatorname{tr}(e^m f^m)&=(m!)^2\sum_{j=0}^{n-m-1}\binom{j+m}{m}\binom{n-1-j}{m}
+=(m!)^2\binom{n+m}{2m+1},\\
+\Omega_d(u_0,\ldots,u_{2m})&=(-1)^m(m!)^2\binom{n+m}{d}c_m(n).
+\end{aligned}
+\end{equation}
+
+The factor multiplying $c_m(n)$ in \eqref{eq:omega} is nonzero whenever $n>m$.
+Thus $c_m(n)\ne0$ proves the assertion in type $A$ by primitivity and multiplicity one.
+
+\subsection{Evenness and a modular obstruction}\label{sec:polynomial}
+
+\begin{proposition}\label{th:poly}
+For $1\le m<n$ there is a polynomial $P_m\in\mathbb Z[z]$, independent of $n$, with
+$c_m(n)=P_m(n^2)$. One has $P_1=2$, and for $m\ge2$,
+\begin{equation}\label{eq:bound}
+\deg P_m\le D_m=\left\lfloor\frac{m(2m+1)-m(m+1)/2-2m-1}{2}\right\rfloor.
+\end{equation}
+
+Every prime $q<2m+1$ divides $c_m(n)$ for every admissible $n$. If $m<q<2m+1$ it divides every
+coefficient of $P_m$.
+\end{proposition}
+
+\begin{proof} For $m=1$ we have $[e,-h]=2e$. Now allow all integer subscripts $j$ in the formulas for $e,f,h$, treating $n$ as
+an indeterminate. In \eqref{eq:jordan} the coefficient $u_i$ shifts $j$ by $i-m$ with a polynomial
+coefficient over $\mathbb Z$ in $j,n$. The left side of \eqref{eq:scalar} shifts by $-m$. For
+every sufficiently large fixed $j$ and all sufficiently large $n$ the relevant paths avoid the
+boundaries. Comparing with a second sufficiently large fixed starting index gives the same
+polynomial in $n$ by \eqref{eq:scalar}. Hence the coefficient is independent of $j$ by polynomial
+identity. For actual dimensions one can restrict to $j\le n-1$ and quotient out $j<0$, since $f
+v_{-1}=f v_{n-1}=0$. The parameter replacement $(n,j)\mapsto(-n,j-n)$ preserves each operator
+coefficient, proving evenness.
+
+For the degree bound, the full $\operatorname{St}_d$ on \eqref{eq:jordan} is scalar by invariance
+under the triple, since $\Lambda^d L_{2m}$ is trivial. Its scalar is $d\Omega_d/n$. The factor
+multiplying $c_m(n)$ here is a polynomial of degree $2m$ with nonzero leading term. Evaluate the
+scalar on the constant polynomial 1 in the alternative basis $1,z,\ldots,z^{n-1}$, where
+$e=\partial_z$, $f=z(n-1-z\partial_z)$ and $h=n-1-2z\partial_z$. For large $n$ all paths are
+unrestricted at the upper boundary. Here the original Jordan vector $v_j$ corresponds to $z^j/j!$.
+The degree in $n$ of $u_i$ is at most $\min(i,m)$. The terms of this degree in order, apart from
+nonzero constants, are
+\[
+\partial_z^m,\ldots,\partial_z,1,z,\ldots,z^m.
+\]
+Indeed for $i\le m$ choose $i$ copies of $-th$ for maximal degree, and for $i>m$ choose $i-m$
+copies of $-t^2 f$ and $2m-i$ copies of $-th$. The sum of the degree bounds is
+$M=m(2m+1)-m(m+1)/2$.
+
+We show the coefficient of $n^M$ is zero for $m\ge2$. Inserting the identity in an odd alternating
+product gives the alternating product of the other operators up to sign. Cancel words with two
+consecutive powers of the same kind by swapping the first adjacent such pair. Of the alternating
+patterns only
+$\partial^{a_1}z^{b_1}\cdots\partial^{a_m}z^{b_m}$
+can contribute at 1, with $a,b$ permutations of $1,\ldots,m$. Generate the multiplication powers
+by replacing $z^{b_i}$ by $\exp(t_i z)$ and taking coefficients. At $z=0$ the resulting expression
+is $\prod_i s_i^{a_i}$, where $s_i=t_i+\cdots+t_m$. Alternation over $a$ gives, up to sign,
+\[
+\det(s_i^j)_{i,j=1}^m=\pm\prod_{1\le i\le j\le m}(t_i+\cdots+t_j).
+\]
+
+Alternating this polynomial in the $t_i$ gives zero. It is divisible by $\prod t_i$, the
+Vandermonde in the $t_i$, and $\sum t_i$. These are pairwise coprime for $m\ge2$, and their total
+degree exceeds $m(m+1)/2$. The required signed coefficient over $b$ thus vanishes, since the
+factorial conversion is independent of the permutation. Subtracting $2m$ from $M-1$ and using
+evenness gives \eqref{eq:bound}.
+
+For the obstruction, change to the monomial basis just used and divide the whole string by $m!$,
+writing $U_i=u_i/m!$ in that basis. Both $e^m/m!$ and $\exp(tf)$ are integral there, with
+coefficients $\binom jm$ and $\binom{n-1-j}{b}$ for their respective shifts $-m$ and $b$.
+Consequently
+\begin{equation}\label{eq:divided}
+C_m(n)=c_m(n)/(m!)^{2m-1}\in\mathbb Z.
+\end{equation}
+Indeed the divided analogue of \eqref{eq:scalar} has right hand side $C_m(n)U_0$ with
+$(U_0)_{0,m}=1$. This handles $q\le m$.
+
+For any $0\le i\le 2m$, conjugate \eqref{eq:scalar} by $\exp(tf)$ and compare coefficients of
+$t^i$. This gives
+\begin{equation}\label{eq:omit}
+\binom{2m}{i}\operatorname{St}_{2m}(u_0,\ldots,\widehat{u_{2m-i}},\ldots,u_{2m})=c_m(n)u_i.
+\end{equation}
+The conjugation matrix has entries $\binom{a}{b}t^{a-b}$ for $a\ge b$. Its inverse replaces $t$ by
+$-t$, so the complementary minors in the first $2m$ columns give the indicated positive binomial
+coefficients. Equation \eqref{eq:omit} also holds for $U,C$.
+
+Suppose $m<q\le 2m$ is prime and take $i=2m-q+1\le m$. The binomial in \eqref{eq:omit} is
+divisible by $q$. In the original Jordan basis the coefficient of $n^i$ in the nonzero band of
+$u_i$ is $(-1)^i\binom mi$, a unit modulo $q$. Taking a fixed interior matrix entry in
+\eqref{eq:omit} for arbitrarily large $n$ gives an identity of integral polynomials, so
+cancellation in $\mathbb F_q[n]$ proves $P_m\equiv0\pmod q$. This completes the proof.
+\end{proof}
+
+\subsection{Prime degrees in the defining representation}\label{sec:classprime}
+
+Let $p=2m+1$ be prime. In \eqref{eq:jordan} the entries of $f^i/i!$ on the $i$-th shifted diagonal
+are $i!\binom{j+i}{i}\binom{n-1-j}{i}$. Here $T=m!\binom{n+m}{p}$. By Proposition~\ref{th:poly}
+one can first replace $n$ by a congruent integer in $[m+1,m+p]$. There $\binom{n+m}{p}\equiv1$ by
+$(1+t)^p\equiv1+t^p$. Substitution of \eqref{eq:omega} in \eqref{eq:prime} and
+$(-1)^m(m!)^2\equiv-1$ yields Jia's congruence \cite{Jia}
+\begin{equation}\label{eq:primeC}
+c_m(n)\equiv(-1)^{m(m+1)/2}\pmod p.
+\end{equation}
+The finite-field Vandermonde, the two orbit sizes, the signs of dilations and the trace Frobenius
+step are the essential uses of primality. Periodicity itself holds modulo any positive integer.
+
+Equation~\eqref{eq:primeC} gives a unit modulo $d$ when $d$ is prime. Thus among primes at most
+$d$ the unscaled test works exactly for $q=d$ prime. In fact \eqref{eq:divided} and the last part
+of the proof imply $d\mid c_m(n)$ whenever $d$ is composite. Every prime factor of an odd
+composite $2m+1$ is at most $m$, and its multiplicity is at most $2m-1$. This obstruction concerns
+the chosen normalization.
+
+\section{The smallest dimension and a finite test}\label{sec:minimum}
+
+An exact value at $n=m+1$ anchors the polynomial test. This also gives an independent derivation
+of the highest-degree case of Hitchin's result.
+
+\begin{proposition}[A resultant formula]\label{th:gaussian}
+Let $b_j=\binom mj$, and let $v_0,\ldots,v_m$ be independent standard complex Gaussians with
+$\mathbb E|v_j|^2=1$. Form
+\[
+g(z)=\sum_{j=0}^m\sqrt{b_j}\,\overline v_j z^j,
+\qquad f_*(z)=\sum_{j=0}^m(-1)^j\sqrt{b_j}\,v_{m-j} z^j .
+\]
+Let $R$ be the determinant of the coefficient rows of $z^i f_*$ followed by those of $z^i g$, in
+both blocks $0\le i<m$, with columns in ascending order. Then
+\begin{equation}\label{eq:minrank}
+C_m(m+1)=(-1)^{m(m-1)/2}\left(\prod_{j=0}^{m-1}b_j\right)\mathbb E R\ne0.
+\end{equation}
+\end{proposition}
+
+\begin{proof} Work in the basis $\sqrt{b_j}z^j$ and take the divided string. In this basis $U_0$
+takes the last basis vector to the first, with coefficient 1. Introduce anticommuting variables
+$\theta_0,\ldots,\theta_{2m-1}$ and put $\theta_{2m}=0$. The matrix $Z=\sum_i\theta_i U_i$ has
+entries
+\[
+Z_{ab}=\sqrt{b_a b_b}\,(-1)^{m-b}\theta_{a+m-b}.
+\]
+This follows by conjugating the rank-one $U_0$ in \eqref{eq:jordan}. The coefficient of
+$\theta_0\cdots\theta_{2m-1}$ in $(Z^{2m})_{0m}$ is $C_m(m+1)$.
+
+Even elements of the exterior algebra commute, and cyclically moving one odd factor through an odd
+number of others gives $\operatorname{tr}Z^{2j}=0$. The trace expansion of the determinant
+therefore gives $\det(I-tZ^2)=1$. Comparing the $(0,m)$ entry of the inverse with the adjugate at
+degree $m$ gives
+\[
+(Z^{2m})_{0m}=\det (Z^2)_{I,J},\qquad I=(0,\ldots,m-1),\quad J=(1,\ldots,m).
+\]
+Indeed the cofactor sign cancels the $m$ negative signs. Now
+\[
+\mathbb E\left[\prod_{i\in I}(Zv)_i\prod_{j\in J}(v^*Z)_j\right]
+=(-1)^{m(m-1)/2}\det (Z^2)_{I,J}.
+\]
+To check this, $\mathbb E(v^a\bar v^b)=\delta_{ab}a!$ for one coordinate by polar integration.
+Thus the expansion sums all pairings of the $m$ coordinates with their conjugates. Ordering the
+second block according to such a pairing contributes its sign, and interleaving contributes the
+displayed common sign.
+
+On the left the coefficient of the ordered exterior monomial is the determinant in
+\eqref{eq:minrank} times $\prod_{j=0}^{m-1} b_j$. In the second block the shifts occur in reverse
+order and the row signs are $(-1)^{m-j}$, so their two signs cancel. This proves the equality.
+Finally, for $g(z)=g_m\prod_i(z-r_i)$, one has $f_*(z)=\bar g_m\prod_i(1+\bar r_i z)$. The
+elementary resultant formula gives
+\[
+R=g_m^m\prod_i f_*(r_i)
+=|g_m|^{2m}\prod_i(1+|r_i|^2)\prod_{i<j}|1+\bar r_i r_j|^2 .
+\]
+For instance the first equality follows by reducing multiplication by $f_*$ modulo $g$ and
+evaluating at distinct roots, with the leading coefficient factor from the $g$ rows. It extends by
+continuity. The expression is nonnegative and is positive on an open set. This proves
+\eqref{eq:minrank}.
+\end{proof}
+
+If $P_m(n^2)=0$ with $n>m+1$, subtract $P_m((m+1)^2)$ to obtain the divisor condition in
+Theorem~\ref{th:classical}. There are at most $D_m$ such ranks for each $m\ge2$. Computing
+$c_m(m+1)$ and testing the positive divisors that give squares after adding $(m+1)^2$ is a finite
+decision procedure for each fixed degree. The size of this integer can make direct factorization
+unattractive. The modular tables below avoid it.
+
+\subsection{A character formula separating the dimension}\label{sec:character}
+
+For completeness there is an exact finite formula for all $m,n$ using just a two-dimensional
+character calculation. It illustrates the remaining arithmetic difficulty. For $d=2m+1$ introduce
+independent variables $t_i,z_i$ indexed from $0$ to $d-1$. Let
+\[
+F=\sum_{I=\{i_1<\cdots<i_s\},\ s\ge2}
+\prod_{a=1}^s z_{i_a}(t_{i_{a+1}}-t_{i_a}),\qquad i_{s+1}=i_1.
+\]
+Write $\Delta(t)=\det(t_i^j)_{0\le i,j<d}$ and $\operatorname{CT}_t$ for the constant term in all
+$t_i$. Define
+\[
+H_{m,j}=[z_0^m\cdots z_{d-1}^m]\operatorname{CT}_t\big(\Delta(t^{-1}) F^j\big).
+\]
+
+\begin{proposition}\label{th:character}
+Then, with $D_1=0$,
+\begin{equation}\label{eq:character}
+(-1)^m d\binom{n+m}{d} C_m(n)=
+\sum_{j=m}^{m+D_m} H_{m,j}\binom{n+j}{2j+1}.
+\end{equation}
+In particular $H_{m,m}=(-1)^m d C_m(m+1)$, computed in \eqref{eq:minrank}.
+\end{proposition}
+
+\begin{proof} In the two-dimensional representation the conjugate of $e$ is $N(t)=(1,t)^{\mathsf
+T}(-t,1)$. Put $M=\prod_{i=0}^{d-1}(I+z_iN(t_i))$ in increasing order. Each factor has determinant
+1, and multiplication of the rank-one matrices gives $\operatorname{tr}M=2+F$. The generating
+function of the symmetric power traces is
+\[
+\sum_{n\ge1} u^{n-1}\operatorname{tr}(\operatorname{Sym}^{n-1} M)
+=\frac{1}{(1-u)^2-uF}
+=\sum_{j\ge0}\frac{u^j F^j}{(1-u)^{2j+2}}.
+\]
+The first equality follows from the two eigenvalues, or by continuity from distinct eigenvalues.
+On $L_{n-1}$ the individual factors act by exponentiating $z_i$ times the corresponding conjugate
+of $e$. Taking the coefficient of $\prod z_i^m$ gives a trace of divided strings, and the constant
+term against $\Delta(t^{-1})$ takes exactly their full alternating trace. Equation
+\eqref{eq:omega} gives the left side. Initially the sum on the right runs from zero to $\lfloor
+md/2\rfloor$ since every term in $F$ has at least two $z$ factors. No $j<m$ can supply $z_0^m$.
+The binomial polynomials have distinct degrees $2j+1$. By \eqref{eq:bound} the left side has
+degree at most $2m+1+2D_m$, proving the upper cutoff. Substitution of $n=m+1$ gives the last
+assertion.
+\end{proof}
+
+For example the untruncated coefficients starting at $j=1$ are $(-6)$ for $m=1$ and
+$(0,-60,-12600,0,0)$ for $m=2$. Formula \eqref{eq:character} does not control cancellation at all
+integral $n$.
+
+\section{Composite degrees and congruence classes}\label{sec:uniform}
+
+\subsection{Five composite degrees in all ranks}\label{sec:allranks}
+
+The small-prime obstruction suggests using primes \emph{larger} than the degree and checking all
+residues. For example, at $d=9$, testing $c_4(n)$ modulo 3 cannot work even when the answer over
+the integers is nonzero. Modulo 11 just eleven small matrices suffice.
+
+Here are the certificates for \eqref{eq:scalar}. Entries are consecutive values in the indicated
+inclusive range. For the last three rows, reflection $n\mapsto -n$ modulo $q$ supplies the omitted
+residues by Proposition~\ref{th:poly}. No interpolation assumption enters these tests.
+
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}llll@{}}\hline
+$d$ & $q$ & $n$ & $c_m(n)\bmod q$\\ \hline
+$9$ & $11$ & 5--15 & $1, 1, 6, 4, 2, 4, 1, 4, 2, 4, 6$\\
+$15$ & $17$ & 8--24 & $8, 8, 12, 9, 15, 16, 4, 6, 8, 11, 8, 6, 4, 16, 15, 9, 12$\\
+$21$ & $31$ & 16--31 & $23, 11, 4, 29, 21, 23, 28, 17, 10, 1, 14, 12, 14, 20, 20, 18$\\
+$25$ & $37$ & 19--37 & $13, 9, 8, 2, 5, 36, 7, 35, 31, 12, 13, 15, 16, 27, 19, 23, 18, 13, 4$\\
+$27$ & $31$ & 16--31 & $13, 15, 20, 28, 11, 16, 23, 15, 13, 6, 13, 2, 27, 12, 1, 8$\\
+\hline\end{tabular}
+\end{center}
+
+\paragraph{Exact recurrence for reproduction.} Write $u_i v_j=b_i(j)v_{j+i-m}$. Set out-of-range
+entries to zero and $F_j=j(n-j)$. Then $b_0(j)=1$ for $m\le j<n$ and zero otherwise. For $0\le
+j,j+i-m<n$ the commutator gives
+\[
+i b_i(j)=F_{j+i-m} b_{i-1}(j)-F_{j+1} b_{i-1}(j+1).
+\]
+
+For a subset $S\subseteq\{0,\ldots,2m-1\}$ put $j(S)=m+\sum_{i\in S}(i-m)$. Starting with
+$a(\varnothing)=1$, use
+\begin{equation}\label{eq:recurrence}
+a(S)=\sum_{i\in S}(-1)^{|\{s\in S:s<i\}|}
+ b_i(j(S\setminus\{i\}))\,a(S\setminus\{i\}).
+\end{equation}
+
+This is expansion by the \emph{leftmost} factor in the alternating product applied to $v_m$. Every
+summand has the same output position. Thus the final entry at the full set is $c_m(n)$, and the
+recurrence needs only $O(m2^{2m})$ arithmetic operations per rank. The companion script computes
+all entries of the table by \eqref{eq:recurrence} or its reversed-order equivalent. Every
+displayed residue is nonzero. This proves condition 2 of Theorem~\ref{th:classical}.
+
+For an independent check of normalization, here are exact divided coefficients and the degrees in
+the \emph{squared} dimension. The degrees follow by integer interpolation under \eqref{eq:bound}.
+The smallest-rank column is also recovered by expanding \eqref{eq:minrank} with Gaussian moments,
+without simulation.
+
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}llrr@{}}\hline
+$m$ & $d$ & $C_m(m+1)$ & $\deg P_m$\\ \hline
+$1$ & $3$ & $2$ & $0$\\
+$2$ & $5$ & $-12$ & $1$\\
+$3$ & $7$ & $-540$ & $4$\\
+$4$ & $9$ & $241920$ & $8$\\
+$5$ & $11$ & $510300000$ & $14$\\
+$6$ & $13$ & $-8505272160000$ & $22$\\
+$7$ & $15$ & $-977595438646827000$ & $31$\\
+\hline\end{tabular}
+\end{center}
+
+In all seven rows the coefficient of $z^i$ in $P_m(z)$ has sign $(-1)^i$. In $P_m(z+(m+1)^2)$ the
+same rule holds for every $i>0$ in these rows, while the sign of the constant is $(-1)^{\binom
+m2}$ by \eqref{eq:minrank}. These sign patterns for nonconstant terms are finite computations.
+Already at $m=3$ the degree in $n^2$ exceeds $\lfloor m(m-1)/2\rfloor$.
+
+For instance,
+\[
+ \begin{aligned}
+ P_3(z)={}&2531227501440-343693173600z+15290220960z^2\\
+           &-244127520z^3+816480z^4.
+ \end{aligned}
+\]
+The sign at the first admissible dimension differs from the eventual sign. Also $c_7(12)<0$,
+$c_7(13)>0$ and $c_7(14)<0$. The order of the string is fixed. Positivity up to a sign depending
+only on $m$ fails in this normalization.
+
+\subsection{Two residue classes when the degree plus two is prime}\label{sec:family}
+
+\begin{theorem}\label{th:family}
+Let $m\ge1$, $d=2m+1$ and $n>m$. The principal trace of degree $d$ is nonzero for all
+\begin{equation}\label{eq:family}
+p=2m+3\ \text{prime},\qquad n\equiv\pm(m+1)\pmod p.
+\end{equation}
+It is also nonzero for $d=33$ when $n\equiv\pm17\pmod{37}$. In particular \eqref{eq:family} gives
+degree 35 for $n\equiv\pm18\pmod{37}$ and degree 39 for $n\equiv\pm20\pmod{41}$.
+\end{theorem}
+
+\begin{proof}
+A unit trace at one dimension $n_0$ in characteristic $p>d$ forces
+$c_m(n_0)$ to be a unit by \eqref{eq:omega}. By
+Proposition~\ref{th:poly}, the same holds for $c_m(n)$ whenever
+$n\equiv\pm n_0\pmod p$. In characteristic zero the binomial in
+\eqref{eq:omega} is positive in the entire admissible range,
+even where it vanishes modulo $p$.
+
+Put $p=2m+3$, $n_0=m+1$, $V=S_{n_0}$, $D=S_2$ and $\epsilon=S_{p-1}$. In this paragraph identify
+objects modulo the free maps of Lemma~\ref{th:free}. By Lemma~\ref{th:tensor},
+\[
+\epsilon\otimes\epsilon\simeq S_1,\qquad
+ \epsilon\otimes S_a\simeq S_{p-a},\qquad W=S_{p-2}\simeq\epsilon\otimes D.
+\]
+The interchange of the two $\epsilon$ factors on $\epsilon^{\otimes2}$ is $-1$. Its only surviving
+channel has $r=p-2$ in \eqref{eq:top}, with coefficients $(-1)^i$, and reversal gives that sign.
+Thus interchanging two $W$ letters, after bringing all the $\epsilon$ factors together, acts as
+minus interchange of the two $D$ letters. The alternating projector on $W^{\otimes d}$ becomes the
+symmetric projector on $D^{\otimes d}$ tensored with the identity on $\epsilon^{\otimes d}$. All
+permutations here use the ordinary tensor symmetry before passing to the quotient.
+
+The elementary action $V\otimes W\to V$ is nonzero in this quotient. Its equivalent map $W\to
+V^*\otimes V$ sends the highest vector to $e^m\ne0$. This Hom correspondence preserves the ideal
+by tensor closure and evaluation and coevaluation. The target contains no free summands by
+Lemma~\ref{th:tensor} since $2n_0=p-1$ and $V^*\simeq V$. The Jordan model at $n_0$ has all
+interior lowering coefficients nonzero, so the change to the divided basis is invertible.
+
+For detail on the product, place all $\epsilon$ letters first and write
+$H_i=V\otimes\epsilon^{\otimes(d-i)}$. At step $i$ feed one $\epsilon$ and the next $D$ into the
+elementary action, obtaining $H_{i-1}\otimes D\to H_i$. Each map is nonzero, since tensoring with
+$\epsilon$ is invertible and the rearrangements are isomorphisms. The fixed rearrangement thus
+factors the whole product. The successive objects alternate between $S_{m+2}$ and $S_{m+1}$,
+starting at $S_{m+2}$ and ending at $S_{m+1}$. Both couplings with $D$ have multiplicity one. In
+the ordinary binary form model they are nonzero scalar multiples of symplectic contraction and
+multiplication, respectively. These maps survive since both two-factor products with $D$ have no
+free summand. For the letter $X$ in coordinates $X,Y$ the two operations are $\partial_Y$ and
+multiplication by $X$, up to units.
+
+Restrict to the symmetric power of $D$ and evaluate all $d$ letters at $X$. On $Y^{m+1}$ the
+resulting map gives a unit times $(m+1)!X^m$. To see that this ordinary nonzero map survives the
+quotient, move the starting factor to the target by duality. The source is $\operatorname{Sym}^d
+D\simeq S_{d+1}$ since $d<p$. The target is $S_{m+2}^*\otimes S_{m+1}$, which has no free summand
+since the lengths sum to $p$. Thus no nonzero component between these centered short strings is
+killed. This proves nonvanishing of the original alternating product on the top line. It is a
+scalar on $V$ there, so its trace is nonzero since $n_0$ is a unit. This proves \eqref{eq:family}
+by the dimension argument above.
+
+Degree 33 requires a separate step since 35 is composite. The calculation
+\eqref{eq:split}--\eqref{eq:tau} for the Jordan model with $m=16$ at $p=37$ gives a single
+diagonal scalar 23 at each of $n=17,20$, hence traces 21 and 16 respectively. This proves the
+stated degree-33 classes. At $m=17$, $p=37$, the analogous scalars for $n=18,19$ are both 19. For
+$m=19$, $p=41$, the scalar at each of $n=20,21$ is 21, giving traces 10 and 31. These are checks
+in the normalization of \eqref{eq:orientation}.
+\end{proof}
+
+The degrees in \eqref{eq:family} include arbitrarily large composites. Take primes
+$p\equiv2\pmod3$ with $p>5$. Then $p-2$ is a proper multiple of 3. There are infinitely many such
+primes, since for a putative finite product $M$ including 2 a prime divisor of $3M-1$ must be 2
+modulo 3 and absent from the list.
+
+\section{When the exponent plus one is a prime power}\label{sec:shifts}
+
+The useful exterior product here omits the \emph{zero-weight} vector. Omitting the last vector
+instead loses precisely a binomial factor in the identity we exploit.
+
+\begin{lemma}[Truncated shifts]\label{th:shifts}
+For the $(m+1)$-square upper Jordan shift $J$ and $K=J^t$,
+\begin{equation}\label{eq:shifts}
+\left(\operatorname{St}_{2m}(J^m,\ldots,J,K,\ldots,K^m)\right)_{00}=1.
+\end{equation}
+\end{lemma}
+
+\begin{proof} Use odd variables $x_1,\ldots,x_m,y_1,\ldots,y_m$ and put $A=\sum x_iJ^i$, $B=\sum
+y_i K^i$. Then $A^2=B^2=0$. The $(0,0)$ entry of $(A+B)^{2m}$ comes only from $(AB)^m$. Since $A$
+has zero first column and last row, and $B$ the reverse, the relevant product reduces to
+$m$-square matrices
+\[
+(x_1 I+A')(y_1 I+B'),\qquad
+A'=\sum_{i=2}^m x_i J_m^{i-1},\quad B'=\sum_{i=2}^m y_i K_m^{i-1}
+\]
+where the subscript denotes size. Take its $m$-th power. Extract $x_1 y_1$ at the front. Adjacent
+occurrences in that order contribute $m(A'B')^{m-1}$, and in reverse order contribute
+$-(m-1)(A'B')^{m-1}$. For separated occurrences any internal isolated choice gives consecutive
+$A'$ or $B'$ after the two variables are moved out, hence zero. The two end positions give
+$(B'A')^{m-1}$, with zero first row for $m>1$. Thus for $m>1$ the desired entry reduces to
+$(A'B')^{m-1}_{00}$. In the order $x_1,\ldots,x_m,y_1,\ldots,y_m$ the top coefficient acquires a
+factor $(-1)^{m-1}$ from moving $y_1$ past the other $x$'s. Starting at 1 for $m=1$ gives
+$(-1)^{m(m-1)/2}$. Reversing the upper shifts gives \eqref{eq:shifts}.
+\end{proof}
+
+\begin{theorem}[Equal blocks]\label{th:equal}
+If $q=p^a=m+1$ and $q\mid n$, then in the localization $\mathbb Z_{(p)}$,
+\begin{equation}\label{eq:first}
+\frac{c_m(n)}{(m!)^{2m-1}\binom{2m}{m}}\equiv1\pmod p.
+\end{equation}
+In particular $v_p(c_m(n))=(2m-1)v_p(m!)+a$.
+\end{theorem}
+
+\begin{proof} Use the monomial basis and $U_i$ as in \eqref{eq:divided}. Write $n=sq$. Over
+$\mathbb F_p$, label a basis vector by $j=bq+r$, $0\le r<q$. The operator $e^m/m!$ is the identity
+on the block index $b$ tensored with the map $z^{q-1}\mapsto1$ and zero on smaller powers. This
+follows by taking the coefficient of $t^{q-1}$ in $(1+t)^j=(1+t^q)^b(1+t)^r$. Also
+\[
+\exp(tf) z^{bq+r}=z^{bq+r}(1+t^q z^q)^{s-1-b}(1+tz)^{q-1-r}.
+\]
+Thus the factor on the block index cancels in conjugation. Inside each block the $(u,v)$ entry of
+the conjugate of the divided highest vector is
+$\binom{q-1}{u}(-1)^{q-1-v}t^{u+q-1-v}$.
+Since $\binom{q-1}{u}\equiv(-1)^u$, the string is exactly the list of shifts from $J^m$ down to
+$I$ and then up to $K^m$, each multiplied by $(-1)^i$ at index $i$. In particular $U_m\equiv I$,
+including in characteristic two.
+
+Take $i=m$ in the divided version of \eqref{eq:omit}. The $(0,0)$ entry of the product omitting
+$U_m$ is 1 modulo $p$ by \eqref{eq:shifts}, since the sum of the remaining indices is $2m^2$. The
+same entry of $U_m$ is a unit. Dividing the equality in characteristic zero by that entry proves
+\eqref{eq:first} without cancelling a zero residue. Finally $\sum_{j\ge1}(\lfloor
+2m/p^j\rfloor-2\lfloor m/p^j\rfloor)=a$ for $m=p^a-1$.
+\end{proof}
+
+\section{Two block sizes at a nonzero residue}\label{sec:two}
+
+The prime-power argument of Section~\ref{sec:shifts} uses identical blocks. If $m=p-1$ and the
+dimension is prime to $p$, there are instead two alternating block sizes. Reduction of the
+original integer gives zero. We calculate its first possible nonzero digit, including the
+cancellation that occurs at most dimensions.
+
+Let $p$ be an odd prime, $m=p-1$, $1\le r<p$, and set
+\[
+a=r-1,\qquad b=p-r-1,\qquad \mathcal B_j=\prod_{i=0}^j\binom ji .
+\]
+Thus $a+b=m-1$. Let $N(a,b)$ be the expected squared absolute resultant of two \emph{independent}
+binary forms of degrees $a,b$. In degree $u$ take coefficients $\sqrt{\binom ui}z_i$ with
+independent standard complex Gaussians. Equivalently, expand the ordinary Sylvester determinant in
+unscaled coefficient variables. For each monomial square its integer coefficient and multiply by
+$\prod_i t_i!\binom ui^{t_i}$ over both blocks of exponents $t_i$, then sum. This follows from the
+Gaussian pairing in Section~\ref{sec:minimum} and proves integrality. The convention for a
+constant against degree $b$ is the $b$th power of the constant.
+
+\begin{theorem}[Nonzero residues]\label{th:two}
+For every integer $s$ with $n=sp+r\ge p$,
+\begin{equation}\label{eq:two}
+p^m\mid c_m(n),\qquad
+\frac{c_m(n)}{p^m}\equiv
+\lambda_{a,b}\big(s^m-(s+1)^m\big)\pmod p,
+\end{equation}
+where the integer defined in \eqref{eq:lambda} satisfies
+\begin{equation}\label{eq:moment}
+\lambda_{a,b}=(-1)^{m/2+a}(a!b!)^m m\mathcal B_a\mathcal B_b N(a,b).
+\end{equation}
+Consequently $v_p(c_m(n))=p-1$ precisely when $s\equiv0\text{ or }-1\pmod p$ and $p\nmid N(a,b)$,
+with valuation infinity allowed for zero. The moment condition holds whenever $\min(r,p-r)\le3$.
+\end{theorem}
+
+For example, for \emph{every} prime $p\ge5$ with $p\equiv2\pmod3$, the exterior degree $2p-1$ is
+composite. In addition to dimensions divisible by $p$, the theorem covers dimensions congruent to
+$\pm1,\pm2,\pm3,\pm(p-1),\pm(p-2),\pm(p-3)$ modulo $p^2$, with repetitions dropped. There are
+infinitely many such primes. If their list, including 2, were finite with product $M$, a prime
+divisor of $3M-1$ would be $2$ modulo 3 and absent from the list. This family concerns type A
+since $m$ is even.
+
+\subsection{The entries which survive}
+
+\begin{proof} Use \eqref{eq:jordan} in the Jordan basis. A band entry at column $j$ is written
+$u_i(j)$. The coefficient $F_j=j(n-j)$ for the edge $j-1\to j$ vanishes modulo $p$ exactly at the
+cuts $j\equiv0,r$. The consecutive blocks are
+\[
+A_h=(hp,\ldots,hp+a)\quad(0\le h\le s),\qquad
+ B_h=(hp+r,\ldots,hp+p-1)\quad(0\le h<s),
+\]
+interlaced starting and ending with $A$. Inside them $F$ is the usual lowering coefficient for
+dimensions $a+1,b+1$, respectively, modulo $p$.
+
+For $0\le i\le m$, expand the two exponentials in \eqref{eq:jordan}. The denominators are units. A
+term with input and output in the same block must vanish modulo $p$. Otherwise both lowering paths
+stay in that block and the intervening jump of $m$ places cannot fit. For $1\le i\le m$ the
+opposite band satisfies
+\begin{equation}\label{eq:band}
+u_{m+i}(j)=(-1)^i u_{m-i}(j+i)\prod_{v=1}^i F_{j+v}.
+\end{equation}
+Indeed the diagonal metric with entries $1/(F_1\cdots F_j)$ makes $e,f$ adjoints and $h$
+self-adjoint over the reals. The adjoint of $X(t)$ is $(-t^2)^m X(-1/t)$ for real nonzero $t$.
+Comparing entries gives \eqref{eq:band}. Hence $p$ divides every entry of $u_m,\ldots,u_{2m}$. By
+\eqref{eq:scalar} this proves $p^m\mid c_m(n)$.
+
+The translate $Q(s)=P_m((ps+r)^2)/p^m$ has coefficients in $\mathbb Z_{(p)}$ and degree
+\emph{modulo $p$} at most $m-1$. In fact powers $s^j$ with $j\ge m$ have coefficients divisible by
+$p$ after division, by the coefficientwise $p$-divisibility in Proposition~\ref{th:poly}. For the
+remaining $m$ coefficients interpolate the difference at $s=1,\ldots,m$, where the Vandermonde is
+a unit. This also explains why it is legitimate to evaluate $Q$ at $s=0$ even though that
+dimension is outside the original range.
+
+Omit $u_m$ in \eqref{eq:omit}, and divide each of the $m$ lower bands by $p$. Call the resulting
+alternating product $K$. The $(0,0)$ entry satisfies
+\[
+K_{00}\equiv sQ(s)/r\pmod p.
+\]
+Here $\binom{2m}m/p\equiv-1$ and $u_m(0)=\prod_{j=1}^m(n-j)$, so $u_m(0)/p\equiv-s/r$ by
+differentiating $z^{p-1}-1$ at $r$. This computation uses equality over the integers before
+division.
+
+In a surviving closed path each upper band must cross at least one cut and each lower band at most
+one, by \eqref{eq:band}. Since there are $m$ of each and the net change of block is zero,
+\emph{each crosses exactly one}. This is the reason for omitting the middle band. All products in
+$K$ have zero net shift, so the adjacent-block truncation computes the whole matrix modulo $p$.
+
+Attach odd variables $x_j$ to $u_{m-1-j}$ and $-y_j$ to $u_{2m-j}/p$ for $0\le j<m$. The two
+reversals and the $m$ minus signs contribute sign $+1$ since $m$ is even. Use local coordinates
+inside each block, denoting its $i$th vector by $A_{h,i}$ or $B_{h,i}$. Put
+\[
+c_{kl}=(-1)^{b-l}\frac{a!b!}{k!l!},\qquad
+ d_{kl}=(-1)^{a-k}\frac{a!b!}{k!l!}.
+\]
+Here and below the odd variables anticommute and have square zero. The odd matrix $Z$ after
+truncation is the sum of these arrows for $0\le k\le a,0\le l\le b$, with $j=k+l$ and absent
+blocks omitted.
+\begin{equation}\label{eq:arrows}
+\begin{aligned}
+ B_{h,l}&\longmapsto c_{kl}\big(x_j A_{h,a-k}+(h+1)y_j A_{h+1,a-k}\big),\\
+ A_{h,k}&\longmapsto d_{kl}\big(x_j B_{h-1,b-l}+(h-s)y_j B_{h,b-l}\big).
+\end{aligned}
+\end{equation}
+For the first upper arrow the only surviving term lowers the input $b-l$ steps to the last
+position of $B_h$ and lowers from the first position of $A_h$ by $a-k$ steps after the jump. The
+divided coefficients are $(-1)^{b-l}b!/l!$ and $a!/k!$. The other upper arrow interchanges $a,b$.
+To obtain the first lower arrow use the reverse upper coefficient $d_{a-k,b-l}$ in
+\eqref{eq:band}. The edge product divided by $p$ is
+$(h+1)r(a-k)!(b-l)!a!b!/(k!l!)$ modulo $p$. For the second lower arrow use $c_{a-k,b-l}$ and
+replace $h+1$ by $s-h$ in that product. The shift in both cases is $m-j$. Substitution, including
+the minus sign on $y_j$ and $(-1)^b r a!b!\equiv-1$, gives \eqref{eq:arrows}.
+
+\subsection{The alternating product and the translation}
+
+Write $[\mathrm{top}]$ for the coefficient in order $x_0,\ldots,x_{m-1},y_0,\ldots,y_{m-1}$. We
+have $K=[\mathrm{top}]Z^{2m}$ over $\mathbb F_p$. For $1\le s\le p-1$ the $A$ and $B$ spaces are
+respectively
+\[
+L_a\otimes L_s,\qquad L_b\otimes L_{s-1}
+\]
+for two copies of $\mathrm{SL}_2$ over the field, with the same Jordan bases and with $L_j$ now
+the symmetric power over the field. The coefficient matrices of $Z$ span a copy of $L_{m-1}\otimes
+L_1$. Here are details of the covariance. On the local coordinates the two $x_{m-1}$ maps are
+last-to-first maps in opposite directions. Each has highest weight $a+b=m-1$. Conjugation by the
+lowering exponential on local coordinates gives at order $m-1-j$ exactly the coefficients
+$c_{kl},d_{kl}$ with $k+l=j$, as in the preceding entry computation. These are divided strings of
+length $m$. Alternatively the last-to-first maps correspond to products of highest vectors in
+$L_a\otimes L_b$ under invariant duality, so the group action on the strings is the full
+symmetric-power action. On the block index the two $x$ maps are $h\mapsto h$ and $h\mapsto h-1$
+with unit entries, from $L_{s-1}$ to $L_s$ and back. Both commute with raising and have weight
+one. Commuting with lowering gives precisely the $y$ maps in \eqref{eq:arrows}. To check the group
+action even when $s=p-1$, use the polynomial basis $z^h/h!$. The two $x$ maps are inclusion and
+differentiation, and their lower unipotent conjugates are inclusion plus $t$ times multiplication
+by $z$, and differentiation plus $t(z\partial_z-s)$, respectively. These follow by substituting
+$v(z)\mapsto(1+tz)^u v(z/(1+tz))$ in degree $u$. Thus the coefficient space carries the stated
+product action, also after extending the field.
+
+Each factor acts with determinant one on this space. Consequently $K$ commutes with both factors,
+and its $A$ block is scalar. Indeed the outer tensor product is simple over the algebraic closure,
+as the weights are distinct for the product torus and the raising and lowering arrows connect them
+with nonzero coefficients. There is no map between the two different outer tensor products.
+
+For $1\le s\le p-2$ this scalar is zero. Take the simultaneous lower unipotent of parameter 1. On
+$L_{p-2}\otimes L_1$ it has a Jordan block of size $p$. Its order divides $p$, and applying the
+sum of its powers to the tensor of highest vectors gives a nonzero bottom component by
+$\sum_{t\in\mathbb F_p}t^{p-1}=-1$. That sum is $(U-I)^{p-1}$ for the unipotent operator $U$. The
+size-$p$ block admits a basis cyclically permuted by $U$, by taking the orbit of a cyclic vector.
+Choose a stable Jordan complement.
+
+Consider the trace on $A$ of the alternating product in this new basis. Group the linear orders by
+the set of positions occupied by the cyclic basis. Antisymmetrize in the complementary positions
+first. Conjugation acts there by determinant one, and preserves the projection onto $A$. Rotating
+all $p$ cyclic labels therefore preserves the partially summed trace and its sign. On orders of
+these labels the action is free, so the trace vanishes. The factor $(a+1)(s+1)$ relating this
+trace to the scalar is a unit in the given range. This proves $Q(s)=0$ modulo $p$ for
+$s=1,\ldots,p-2$.
+
+The trace on the single block $A_0$ is $sQ(s)$ for $s=1,\ldots,p-1$. By \eqref{eq:arrows} it is a
+polynomial of degree at most $m$. To see this with fixed index sets, allow all levels $h\ge0$. A
+path visiting a level beyond the finite model has already used $A_s\to B_s$ with coefficient zero.
+A returning path needs only finitely many levels, bounded by its length. At $s=0$ the trace is
+zero since every initial arrow vanishes. Thus the trace and $sQ(s)$ agree as polynomials modulo
+$p$ by interpolation at all $p$ points.
+
+To take degree $m$ in $s$, every $A\to B$ step must use $-s y_j$. No $B\to A$ step can then
+increase level and still return. Define the rectangular matrices $U,V$ over the integral exterior
+algebra by
+\begin{equation}\label{eq:lambda}
+U_{a-k,l}=c_{kl}x_{k+l},\qquad V_{b-l,k}=-d_{kl}y_{k+l},
+ \qquad \lambda_{a,b}=[\mathrm{top}]\operatorname{tr}((UV)^m) .
+\end{equation}
+Thus $\lambda_{a,b}$ is the coefficient of $s^m$ in $sQ(s)$ modulo $p$. Since $s^m-(s+1)^m$ is
+monic of degree $m-1$ modulo $p$ and vanishes at $1,\ldots,p-2$, this proves \eqref{eq:two}, even
+if the leading coefficient vanishes.
+
+\subsection{The rectangular determinant}
+
+We calculate \eqref{eq:lambda} including its sign. Let $X$ be the $(a+1)\times(b+1)$ odd matrix
+\[
+X_{kl}=\sqrt{\binom ak\binom bl}\, x_{k+l}
+\]
+and let $Y$ be the transpose of the same array with $y$ variables. Reversing the $A$ index in
+\eqref{eq:lambda} gives $U_{kl}'=c_{kl}x_{k+l}$ and $V_{lk}'=-d_{a-k,b-l}y_{a+b-k-l}$. Substitute
+$y_{m-1-j}\mapsto(-1)^j y_j$. The reversal and the diagonal sign each have determinant
+$(-1)^{\binom m2}$, so this preserves the top coefficient. The product of the two numerical
+entries for each pair $(k,l)$ is $(-1)^{b+1}a!b!\binom ak\binom bl$. Moreover the ratio of the
+first entry to the weight in $X$ factors as a row factor times a column factor. These factors
+cancel with their inverses around each trace. The constant sign disappears since $m$ is even. The
+multiplier is therefore $(a!b!)^m$.
+
+Put $A=XY$, $B=YX$. Write $e_j$ for the sum of principal minors of order $j$ and $h_j$ for the
+coefficient of $t^j$ in $1/\det(I-tA)$. Cyclic movement of an odd factor gives
+$\operatorname{tr}(A^j)=-\operatorname{tr}(B^j)$ for $j>0$. Hence
+\[
+1/\det(I-tA)=\det(I-tB),\qquad h_j=(-1)^j e_j(B).
+\]
+In degree $m=a+b+1$ the identity $\det(I-tA)\sum h_jt^j=1$ has only two possibly nonzero terms,
+from indices $a,a+1$ of the determinant. In $-t(\det(I-tA))'/\det(I-tA)$ the two contributions are
+multiplied by $-a,-(a+1)$, respectively. Consequently
+\[
+\operatorname{tr}(A^m)=(-1)^{a+b}\det(A)e_b(B)=-\det(A)e_b(B).
+\]
+
+For a principal minor of $B$ omitting $t\in\{0,\ldots,b\}$, apply the pairing identity in
+Section~\ref{sec:minimum} to both determinants, using independent Gaussian columns $v,w$ of
+lengths $b+1,a+1$. The paired products for the two determinants are in the order
+$Xv,v^*Y,Yw,w^*X$, omitting index $t$ in the last two blocks. The two pairing signs multiply to
+$(-1)^{\binom{a+1}2+\binom b2}$. Moving $w^*X$ just after $Xv$ costs $bm$ odd swaps, an even
+number. Now the $y$ rows have conjugate coefficients to the $x$ rows in the same order. With the
+minus sign from the trace, the common sign of the resulting expected absolute squares is
+\[
+(-1)^{1+\binom{a+1}2+\binom b2}=(-1)^{m/2+a}.
+\]
+On removing the row factors the $x$ determinant consists of the shifts $0,\ldots,a$ of $g$ and the
+shifts $0,\ldots,b$ except $t$ of $f$, with
+\[
+g_j=\sqrt{\binom bj}v_j,\qquad f_i=\sqrt{\binom ai}\,\overline w_i.
+\]
+The determinant equals $\pm g_t\operatorname{Res}(f,g)$. For $t=b$ expand the final column. For
+other $t$ the single generic row relation is $fg-gf=0$, so the signed maximal minors are
+proportional to the relation coefficients. This is a polynomial identity by the $t=b$ computation.
+The removed row factors have squared product $\mathcal B_a\mathcal B_b/\binom bt$. Summing the
+unsigned contributions gives
+\[
+\mathcal B_a\mathcal B_b\,\mathbb E\left(\|v\|^2 |\operatorname{Res}(f,g)|^2\right)
+ =m\mathcal B_a\mathcal B_b N(a,b).
+\]
+Indeed the resultant is homogeneous of degree $a$ in $v$ and the dimension is $b+1$, so the
+Gaussian multiplier is $a+b+1$ by the factorial rule. This proves \eqref{eq:moment}.
+
+\subsection{Three explicit moment families}
+
+Symmetry allows interchanging $a,b$. We claim
+\begin{equation}\label{eq:explicit}
+N(0,b)=b!,\qquad N(1,b)=(b+1)!,\qquad
+ N(2,b)=2b!\,(1+b2^b).
+\end{equation}
+The first is a single moment. For the second, condition on the linear form. The resultant is
+evaluation at its rotated coefficient vector. The conditional second moment is the $b$th power of
+the squared norm, by the binomial theorem.
+
+For the third, factor the quadratic as a product of linear forms with coefficient vectors $u,v$.
+Let $A=\|u\|^2\|v\|^2$, $B=|u^*v|^2$. Conditioning on the quadratic and pairing the two
+evaluations of the degree-$b$ form gives $A^b+B^b$. Write the quadratic as $z_0 X^2+\sqrt2 z_1
+XY+z_2Y^2$ and put $T=\sum|z_i|^2$. The coefficient comparison gives $(A+B)/2=T$ and
+$(A-B)/2=|2z_0z_2-z_1^2|$. A unitary coordinate change turns the latter into $|\sum z_i^2|$. The
+Gaussian factorial rule gives
+\[
+\mathbb E|\textstyle\sum z_i^2|^{2j}
+ =(j!)^2[t^j](1-4t)^{-3/2}=(2j+1)! .
+\]
+Multiplication by $T^{b-2j}$ introduces the radial factor $(b+2)!/(2j+2)!$. Summing the even
+binomial terms yields
+$2(b+2)!\sum_j\binom b{2j}/(2j+2)=2b!(1+b2^b)$, by integrating $x((1+x)^b+(1-x)^b)/2$ on $[0,1]$.
+For $a=2$ we have $b=p-4$, so $1+b2^b\equiv 1/2\pmod p$ by Fermat. All other factors in
+\eqref{eq:moment} are units. This proves Theorem~\ref{th:two}.
+\end{proof}
+
+Here are additional direct checks of the moment condition, in order $a=0,\ldots,(p-3)/2$, with $b=p-2-a$.
+
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}ll@{}}\hline
+$p$ & $N(a,b)\bmod p$\\ \hline
+$3$ & $1$\\
+$5$ & $1, 1$\\
+$7$ & $1, 1, 6$\\
+$11$ & $1, 1, 2, 8, 8$\\
+$13$ & $1, 1, 11, 5, 10, 3$\\
+\hline\end{tabular}
+\end{center}
+
+The positivity of the real moment alone has no implication for its reduction modulo $p$.
+
+\section{Odd prime-power exponents}\label{sec:power}
+
+The calculation here applies to odd exponents, so it also reaches the orthogonal and symplectic
+series. The key is to keep the two directions of a shift together. After a separate division on
+each band, the coefficients depend only on the starting and ending \emph{block numbers}. A finite
+difference of the alternating product then removes that dependence.
+
+\begin{theorem}\label{th:power}
+Let $q=p^a$ with $p$ an odd prime and $a\ge1$. Put $m=q$, $n=sq$ with $s\ge2$, and
+\[
+E=2\sum_{i=1}^{q-1}(a-v_p(i))=
+ 2\sum_{j=1}^a(q-q/p^j).
+\]
+For $C_q$ of \eqref{eq:divided} we have
+\begin{equation}\label{eq:power}
+C_q(sq)\in p^E\mathbb Z,\qquad
+ p^{-E}C_q(sq)\equiv 2s^{q-1}\pmod p.
+\end{equation}
+In particular if $p\nmid s$ then
+\[
+v_p(c_q(sq))=(2q-1)v_p(q!)+E.
+\]
+\end{theorem}
+
+In this range $T(q,sq)$ holds. Examples include degrees 35 and 39 with $q=17,19$ respectively. The
+composite degrees are unbounded even with a fixed prime $p\ne3$, since for even $a$ the integer
+$2p^a+1$ is divisible by 3. For each such $q$ the choices of $s$ of either parity prime to $p$ are
+unbounded.
+
+\subsection{Dividing the bands}
+
+\begin{proof} Use the monomial basis with $U_i=u_i/q!$. For the calculation one can use all
+integer powers $z^j$ and generalized binomials. Write $U_i(j)$ for the coefficient of $z^{j+i-q}$.
+An explicit formula is
+\begin{equation}\label{eq:bands}
+U_i(j)=\sum_{t=0}^{q}(-1)^t
+ \binom{j}{q-t}\binom{n-1-j}{t}\binom q{i-t}.
+\end{equation}
+The last binomial is zero outside its range. Indeed, the two conjugating series give a sum over
+the initial downward move $l$, with summand
+\[
+(-1)^l\binom{n-1-j}l\binom{j+l}q
+ \binom{n-1-j-l+q}{i-l}.
+\]
+Expand $\binom{j+l}q$ by Vandermonde. After taking out $\binom{n-1-j}t$ the remaining convolution
+is the coefficient of $z^{i-t}$ in
+$(1+z)^{n-1-j-t+q}(1-z/(1+z))^{n-1-j-t}=(1+z)^q$.
+Formula \eqref{eq:bands} is polynomial in $j,n$ over the rationals. The divided version of
+\eqref{eq:omit} holds on these unrestricted indices by the interior polynomial argument of
+Section~\ref{sec:scalar}. One may first fix any large $j$ and vary $n$ beyond all possible
+intermediate positions, then vary $j$.
+
+For $0<i<q$ put $e_i=a-v_p(i)$ and $c_i'=p^{-e_i}\binom qi$. This is a unit, since
+$\binom{q-1}{i-1}\equiv(-1)^{i-1}\pmod p$. Extend the orders by $e_{q+i}=e_i$ and set
+$e_0=e_q=e_{2q}=0$. Define
+\[
+\gamma_i=\gamma_{q+i}=c_i'\quad(1\le i<q),\qquad
+ \gamma_0=\gamma_{2q}=1/2,\quad \gamma_q=1 .
+\]
+With $D(j)=\lfloor j/q\rfloor$ the band formula is
+\begin{equation}\label{eq:leading}
+p^{-e_i}U_i(j)\equiv\gamma_i\left((s+1)D(j)+(1-s)(D(j+i-q)+1)\right)
+ \pmod p.
+\end{equation}
+In particular the left side is integral at $p$.
+
+Here is the divisibility argument behind \eqref{eq:leading}. Write $j=hq+r$, $0\le r<q$. For
+$0<t<q$ put $F_t=\binom{j}{q-t}\binom{n-1-j}t$. We claim
+\begin{equation}\label{eq:quotient}
+\frac{(-1)^t F_t}{\binom qt}\equiv
+ \begin{cases}h&r<q-t,\\1+h-s&r\ge q-t\end{cases}
+ \pmod p
+\end{equation}
+with both quotients integral at $p$. In the first range at $r=0$ the first binomial divided by
+$\binom q{q-t}$ is $h$ times a product of units $(hq-v)/(q-v)$ for $1\le v<q-t$, each congruent to
+1. The second binomial is $(-1)^t$ modulo $p$. In passing from residue 0 to $r$ multiply the
+product by
+\[
+\prod_{v=1}^r
+ \frac{hq+v}{(h-1)q+v+t}\,
+ \frac{(s-h)q-v-t}{(s-h)q-v}.
+\]
+After pairing the terms with the same $v$ or $v+t$ each pair gives a unit congruent to $-1$, since
+$0<v,v+t<q$. These identities hold by cross multiplication also at zero numerators of the original
+binomials. In the second range exchange $j$ with $n-1-j$ and $t$ with $q-t$. This gives the
+negative of $s-1-h$ as $q$ is odd, proving \eqref{eq:quotient}.
+
+For $0<i<q$, every intermediate term $0<t<i$ in \eqref{eq:bands} has valuation at least
+$e_t+e_{i-t}\ge e_i+1$. Indeed $\min(v_p(t),v_p(i-t))\le v_p(i)$ and both orders are positive. The
+term $t=0$ after division gives $h c_i'$ by $\binom jq\equiv h$. The latter follows by expanding
+$(1+z)^j\equiv (1+z^q)^h(1+z)^r$, valid as formal series even at negative $h$. Adding
+\eqref{eq:quotient} at $t=i$ proves \eqref{eq:leading}. At $i=0,q$ the formula follows immediately
+from \eqref{eq:bands} and the endpoint terms. The remaining indices follow from
+$U_{2q-i}(j)=-U_i(n-1-j)$ by \eqref{eq:bands}, and $c_i'=c_{q-i}'$.
+
+\subsection{A finite difference of an odd matrix}
+
+In \eqref{eq:scalar} for the divided string the $(0,q)$ entry of $U_0$ is 1. The sum of the orders
+of the retained bands is $E$, so \eqref{eq:leading} proves $p^E\mid C_q(n)$. Omit the middle band
+instead and apply \eqref{eq:omit}. With $L=p^{-E}C_q(n)$ this gives
+\[
+\binom{2q}q\operatorname{St}_{2q}\big(p^{-e_i}U_i:0\le i\le2q,\ i\ne q\big)
+ = L U_q.
+\]
+The retained indices are in increasing order. Subtract the diagonal entry at 0 from that at $q$.
+Modulo $p$ both $\binom{2q}q$ and $U_q(q)-U_q(0)$ equal 2. Thus the difference of the diagonal
+entries of the alternating product equals $L$ modulo $p$.
+
+Let $Tz^j=z^{j+1}$ and $Dz^j=D(j)z^j$. Introduce exterior variables $\theta_t$ in increasing order
+of $-q\le t\le q$, omitting 0, and set
+\[
+X=\sum_{t\ne0}\theta_t T^t,\qquad
+ Z=\alpha XD+\beta(D+I)X,\qquad \alpha=s+1,\quad\beta=1-s .
+\]
+All shifts commute, so $X^2=0$. By \eqref{eq:leading} the alternating product under consideration
+is $[\mathrm{top}]Z^{2q}$ times $\prod_{i\ne q}\gamma_i\equiv1/4$. Indeed $c_i'\equiv
+(-1)^{i-1}/(i/p^{v_p(i)})$, and the product of the unit parts of $1,\ldots,q-1$ is $\pm1$ modulo
+$p$. Grouping by valuation gives complete repetitions of the nonzero residues in each group, so
+Wilson's identity applies. Translating every path from initial position 0 to initial position $q$
+replaces $D$ by $D+I$ everywhere.
+
+Put $N=2q$. In expanding $Z^N$ all words except $(XD)^j((D+I)X)^{N-j}$ with their scalar factors
+vanish, because the reverse adjacency contains $X^2$. Under translation the difference of either
+pure word is $(XD)^{N-1}X$. In a mixed word every internal $X(D+cI)X$ equals $XDX$, and the single
+junction changes by
+\[
+X\big((D+I)(D+2I)-D(D+I)\big)X=2XDX .
+\]
+Thus the difference of the powers is $H(XD)^{N-1}X$ where
+\[
+H=\alpha^N+\beta^N+2\sum_{j=1}^{N-1}\alpha^j\beta^{N-j}
+ =(\alpha+\beta)\frac{\alpha^N-\beta^N}{\alpha-\beta}
+ =4s^{q-1}\quad\text{in }\mathbb F_p[s].
+\]
+The quotient is a polynomial. The last step uses $(\alpha^2-\beta^2)^q=(4s)^q$ and thus includes
+$s=0$ without division by a vanishing residue.
+
+\subsection{The remaining integer is 2}
+
+Set $Y=[D,X]$. Then $(XD)^{N-1}X=XY^{N-1}$ by induction using $X^2=0$. We show over the integers that
+\begin{equation}\label{eq:loop}
+[\mathrm{top}](XY^{2q-1})_{00}=2.
+\end{equation}
+Index the unrestricted basis by block number $h$ and residue $r$. Let $S$ raise the block number
+by one, and let $J,K$ be the upper and lower Jordan shifts of size $q$ on the residues. Since a
+single step changes block number by at most one,
+\[
+Y=AS+BS^{-1},\qquad
+ A=\sum_{i=1}^q\theta_i J^{q-i},\qquad
+ B=-\sum_{i=1}^q\theta_{-i} K^{q-i}.
+\]
+The part of $X$ that changes blocks is $AS-BS^{-1}$. The other part cannot contribute to a
+diagonal entry after $2q-1$ block changes. As $A^2=B^2=0$, the returning terms are
+$(AB)^q-(BA)^q$.
+
+Write $A=xI+A'$, $B=yI+B'$ with $x=\theta_q$, $y=-\theta_{-q}$. Extract $xy$ at the front. In
+$(AB)^q$ the adjacent choices have signed sum $q-(q-1)=1$ and leave $(A'B')^{q-1}$. Separated
+choices give zero except the two ends, which leave $(B'A')^{q-1}$, with zero first row. This is
+the same adjacent-pair calculation as in Lemma~\ref{th:shifts}. In $(BA)^q$ the contributions
+exchange and acquire the opposite sign. Their difference therefore gives twice $(A'B')^{q-1}$ at
+entry $(0,0)$. The remaining variables in the order of Lemma~\ref{th:shifts} are
+$\theta_1,\ldots,\theta_{q-1}$ followed by $-\theta_{-q+1},\ldots,-\theta_{-1}$. Placing $xy$ in
+front of these gives the prescribed top monomial with sign $+1$, since $q$ is odd.
+Lemma~\ref{th:shifts} proves \eqref{eq:loop}.
+
+Combining the factors gives $L\equiv (1/4)\cdot 4s^{q-1}\cdot2$. This proves \eqref{eq:power} and
+hence Theorem~\ref{th:power}.
+\end{proof}
+
+\section{The next digit for a prime exponent}\label{sec:digit}
+
+\begin{theorem}\label{th:digit}
+Let $p$ be an odd prime, $m=p$, $n=sp$ with $s\ge2$. If $p\mid s$, then
+\begin{equation}\label{eq:digit}
+p^{-(2p-2)} C_p(sp)\equiv 2p\pmod{p^2}.
+\end{equation}
+Together with Theorem~\ref{th:power} this gives, for \emph{every} multiple $n>p$ of $p$,
+\[
+v_p(c_p(n))=4p-3+\mathbf1_{p^2\mid n}.
+\]
+In particular this includes all such dimensions for degrees 35 and 39 in the classical trace series.
+\end{theorem}
+
+The first digit vanishes when $p\mid s$. For the next digit the bands acquire harmonic-number
+corrections. We will see that the first variation cancels for \emph{any} diagonal matrix of
+corrections. The cancellation takes place between paths meeting one of two adjacent blocks at the
+marked position.
+
+\subsection{The specialization at dimension zero}
+
+\begin{proof} Put $L(s)=p^{-(2p-2)} C_p(sp)$, with $C_p$ continued polynomially using
+\eqref{eq:divided}. In this section $q=p$. At each fixed integer $j$, the divided bands
+$p^{-e_i}U_i(j)$ in \eqref{eq:bands} are polynomials in $s$ with coefficients in $\mathbb
+Z_{(p)}$. Indeed $\binom{sp-1-j}t$ is such a polynomial even at $t=p$, because one factor of its
+numerator is a multiple of $p$ coefficientwise. For $0<t<p$, the product with $\binom j{p-t}$
+vanishes coefficientwise modulo $p$ since the two top residues sum to $p-1$. Thus every
+non-endpoint band with $p\nmid i$ has the required factor $p$, using $\binom p{i-t}$ for the terms
+$t=0,p$.
+
+Use \eqref{eq:omit} with $i=p$, taking entry $(0,0)$ on unrestricted indices. With $K$ the
+alternating product of the divided bands excluding $i=p$, it gives
+\[
+\binom{2p}p K_{00}=L(s)U_p(0).
+\]
+Here $U_p(0)=-\binom{sp-1}p$ has constant term 1. Since the left side is integral at $p$
+coefficientwise, power-series division at zero gives $L(s)\in\mathbb Z_{(p)}[s]$. It is even by
+Proposition~\ref{th:poly}. Hence for $p\mid s$, $L(s)\equiv L(0)\pmod{p^2}$. In what follows take
+$s=0$ throughout. This is a polynomial specialization, with no representation of dimension zero
+required.
+
+The binomial product in \eqref{eq:bands} simplifies exactly to
+\[
+(-1)^t\binom j{p-t}\binom{-1-j}t=\binom pt\binom{j+t}p.
+\]
+Consequently $U_{p+d}(j)=U_{p-d}(j+d)$ for $1\le d\le p$, by shifting $t$ by $d$ in the sum. It
+suffices to compute the step $-d$. Write $i=p-d$, $j=hp+r$, $j-d=h'p+r'$, where the residues are
+in $[0,p-1]$. Put $H_r=\sum_{v=1}^r 1/v$, $H_0=0$, and $z=h+h'+1$. For $1\le i<p$ we obtain
+\begin{equation}\label{eq:harmonic}
+\frac{U_i(j)}{\binom pi}\equiv
+ z\left(1-pH_{i-1}+\tfrac p2(H_r+H_{r'})\right)
+ +\tfrac p2\mathbf1_{h=h'}(H_r-H_{r'})\pmod{p^2}.
+\end{equation}
+For $i=0$, replace the left side by $2U_0(j)$ and omit $H_{i-1}$.
+
+To verify this, $\binom{hp+r}p\equiv h(1+pH_r)\pmod{p^2}$. At $r=0$ this follows by factoring out
+$h$ and using $H_{p-1}\equiv0\pmod p$, and each increment to $r$ multiplies by $1+p/r$ modulo
+$p^2$. This proves the endpoint case. For $i>0$ the terms $t=0,i$ after division give
+$h(1+pH_r)+(h'+1)(1+pH_{r'})$. Each $0<t<i$ has multiplier
+\[
+\binom pt\binom p{i-t}/\binom pi\equiv-p(1/t+1/(i-t))\pmod{p^2}
+\]
+on $\binom{j+t}p$. This last binomial is $h+\mathbf1_{r+t\ge p}$ modulo $p$. The part from $h$
+gives $-2phH_{i-1}$. If $r\ge d$ there is also the sum from $t=p-r$ to $i-1$, giving
+$-p(H_{i-1}-H_r+H_{r'})$ modulo $p^2$ by $H_{p-1-r}\equiv H_r$. Combining the terms gives
+\eqref{eq:harmonic}.
+
+\subsection{An odd matrix with two accessible blocks}
+
+Keep the ordered $2p$ exterior variables of Section~\ref{sec:power} and set $N=2p$. Use the shifts
+$J,K_0=J^t$ of size $p$ on the residues. In this section use a \emph{positive} sign on both block
+transitions. Define
+\[
+\begin{aligned}
+ A&=\sum_{i=1}^p\theta_i J^{p-i}, & B&=\sum_{i=1}^p\theta_{-i} K_0^{p-i},\\
+ C&=\sum_{i=1}^{p-1}\theta_i K_0^i, & F&=\sum_{i=1}^{p-1}\theta_{-i} J^i,\\
+ P&=C+F, & R&=C-F .
+ \end{aligned}
+\]
+Let $Z$ act from block $h$ to $h+1,h,h-1$ by $2(h+1)A,(2h+1)P,2h B$, respectively. Its coefficient
+on every step is $z$ in \eqref{eq:harmonic}. For a diagonal $p$-square matrix $H$ repeated in
+every block put
+\[
+V=HZ+ZH+HR-RH,
+\]
+where $R$ also acts within every block. With $H=\operatorname{diag}(H_r)$, equation
+\eqref{eq:harmonic} and transposition give
+\begin{equation}\label{eq:variation}
+K_{00}\equiv\eta[\mathrm{top}]\big((Z+\tfrac p2 V)^N\big)_{00}\pmod{p^2},\qquad
+ \eta=\tfrac14\prod_{i=1}^{p-1}\left(\frac{\binom pi}{p}(1-pH_{i-1})\right)^2
+ \equiv\tfrac14\pmod p .
+\end{equation}
+Indeed the within-block correction from $HR-RH$ is $H_r-H_{r'}$ for the negative step, and the
+transposed entry for the positive step. Each of the two endpoint variables contributes $1/2$.
+Wilson's identity gives the last congruence.
+
+Write $x=\theta_p$, $y=\theta_{-p}$, let $e_0$ be the first residue column, and put $u_k=P^k e_0$,
+$w_k=e_0^tP^k$. Interpret negative subscripts as zero. The identities
+\[
+A^2=B^2=C^2=F^2=0,\quad P^2=-AB-BA,\quad
+ PA=-AP,\quad PB=-BP
+\]
+follow by squaring the sum of unrestricted shifts $AS+P+BS^{-1}$, with $S$ the block shift, and by
+commutativity of powers of one Jordan matrix. Also $R$ anticommutes with $A,B,P$. For example $F$
+anticommutes with $A$ as both use powers of $J$, so $C=P-F$ does as well. Furthermore $Re_0=Pe_0$
+and $e_0^tR=-e_0^tP$.
+
+Define $f_k=4(-1)^k\lfloor k/2\rfloor$, $g_k=2(-1)^{k+1}k$. In the column of $Z^k$ starting at
+position 0 and its corresponding row, only blocks 0 and 1 occur. In that order they are
+\begin{equation}\label{eq:columns}
+\begin{pmatrix}u_k+f_k Bx u_{k-2}\\ g_k x u_{k-1}\end{pmatrix},
+ \qquad
+ \begin{pmatrix}w_k+f_k w_{k-2}y A & g_k w_{k-1} y\end{pmatrix}.
+\end{equation}
+For induction, $Ae_0=xe_0$ and $e_0^tB=e_0^ty$, whence $Au_k=xu_k$, $w_k B=w_k y$. In particular
+the next block 2 gives zero. Also $ABx u_j=-x u_{j+2}$ and $w_j yAB=-w_{j+2}y$ by the square
+identity. Multiplication on either side now gives $f_{k+1}=f_k+2g_k$, $g_{k+1}=2-2f_k-3g_k$, valid
+also at $k=0,1$ directly. This proves \eqref{eq:columns}. Taking the top coefficient at $k=N$
+requires $yx$ in the first column, leaving $(P^{N-2})_{00}$ with top coefficient 1 by
+Lemma~\ref{th:shifts}. Hence
+\begin{equation}\label{eq:basevalue}
+[\mathrm{top}](Z^N)_{00}=2N=4p.
+\end{equation}
+
+\subsection{Cancellation of the first variation}
+
+We show $[\mathrm{top}]\sum_{l+k=N-1}(Z^l V Z^k)_{00}\equiv0\pmod p$ for any diagonal $H$. The
+part $HZ+ZH$ gives $2(Z^l H Z^k)_{00}$ for $l+k=N$ with $l,k\ge1$, and the two end terms with
+coefficient one. The terms $HR-RH$ can be brought to the same form by moving $R$ to the right or
+left end, respectively. Indeed $Ru_j=(-1)^j u_{j+1}$ and $w_jR=(-1)^{j+1} w_{j+1}$. Moving through
+$Bx$ or $yA$ costs no sign and moving through a single $x$ or $y$ costs a minus sign.
+
+In \eqref{eq:columns} we need both $y$ and $x$. First take the terms \emph{linear} in $f$, so both
+variables come from $yA$ or both from $Bx$. Extract $yx$ at the front. For $i+j=N-2$ the
+coefficient of $w_i H u_j$ from $yA$ is
+\[
+2 f_{i+2}-(-1)^i(f_{i+2}+f_{i+1})=4(-1)^i(i+1).
+\]
+The first summand is from $HZ+ZH$ and the two subtractions are from $HR$ and $-RH$. If $j=0$ the
+outer term occurs only once and the $HR$ subtraction is absent, leaving the same formula. The
+contribution from $Bx$ exchanges $i,j$. Their sum $4(-1)^iN$ vanishes modulo $p$.
+
+Now take the products of two $f$ terms or two $g$ terms. Put $A'=A-xI$, $B'=B-yI$. With $yx$
+extracted, the two expressions apart from numerical coefficients are
+\begin{equation}\label{eq:quadratic}
+w_{l-2} A' H B' u_{k-2},\qquad w_{l-1}H u_{k-1}.
+\end{equation}
+For $c=f,g$ respectively the combined coefficient at $l+k=N$, $l,k\ge1$, is
+\[
+2c_l c_k-(-1)^k(c_l c_{k-1}+c_{l-1} c_k)
+ \equiv\begin{cases}16lk& k\text{ even},\\0&k\text{ odd}\end{cases}\pmod p.
+\]
+Here the signs follow from the same endpoint moves of $R$, and the congruence follows by inserting
+the formulas in \eqref{eq:columns}. Terms with negative subscripts are absent.
+
+For even $k,l\ge2$, recall that $J$ is the upper shift and $K_0=J^t$.
+The first column of every positive power of $J$ and the first row of
+every positive power of $K_0$ vanish. Hence
+\[
+ F e_0=0,\qquad e_0^t C=0.
+\]
+Since $C^2=F^2=0$, both $C$ and $F$ commute with $P^2=CF+FC$.
+Moving the even powers of $P$ past these factors gives
+\[
+ w_{l-1}=w_{l-2}F,\qquad u_{k-1}=Cu_{k-2},\qquad
+ w_{l-1}Hu_{k-1}=w_{l-2}FHC\,u_{k-2}.
+\]
+Interchange $\theta_i$ with $\theta_{i-p}$ for $1\le i<p$. These $p-1$ transpositions preserve the
+remaining top monomial. They take $A',B'$ to $F,C$ and $P^2$ to $A'B'+B'A'=-P^2$. There are
+$(l-2+k-2)/2=p-2$ such squares in the first expression, an odd number. Its top coefficient
+therefore cancels the second one. This proves the first-variation assertion.
+
+Finally \eqref{eq:variation} and \eqref{eq:basevalue} give $K_{00}\equiv p\pmod{p^2}$. As
+$U_p(0)=1$ at dimension zero and $\binom{2p}p\equiv2\pmod p$, we obtain \eqref{eq:digit}.
+Multiplying back by $(p!)^{2p-1}$ gives the stated valuation.
+\end{proof}
+
+\section{Orthogonal and symplectic restrictions}\label{sec:orthogonal}
+
+In the Jordan basis the form $\langle v_i,v_j\rangle=(-1)^i\delta_{i+j,n-1}$ is preserved by the
+triple, by direct substitution. It is symmetric for odd $n$ and alternating for even $n$. The
+adjoint involution for this form takes $e^m$ to $(-1)^m e^m$ and intertwines commutators with $f$.
+Thus the skew-adjoint algebra is exactly the sum of the odd $m$ strings. There are $\lfloor
+n/2\rfloor$ highest lines, so the centralizer of $e$ there has dimension the rank. Hence $e$ is
+regular. This proves the B and C rows by \eqref{eq:omega}, since a nonzero restricted trace is
+already a primitive in a one-dimensional space.
+
+For $D_\ell$ write the defining space as $\mathbb C v_*\perp U$, with $v_*$ a unit vector and
+$U=L_{2\ell-2}$ of dimension $n=2\ell-1$. Take the triple above on $U$ and zero on $v_*$. Then
+\[
+\mathfrak{so}_{2\ell}=\mathfrak{so}(U)\oplus M,\qquad
+M=v_*\wedge U\simeq L_{2\ell-2}.
+\]
+The first space supplies $\ell-1$ highest lines and the second one more, proving regularity. On
+the first summand the trace calculation is exactly the B calculation in dimension $n$. On $M$ the
+odd trace form vanishes because every factor is off-diagonal in this decomposition of the defining
+space.
+
+Identify $a\wedge b$ with the map $z\mapsto a(b,z)-b(a,z)$. Fix an oriented orthonormal basis
+$v_*,w_1,\ldots,w_n$ and let $Z_i=v_*\wedge w_i$. The Pfaffian polarization is, up to a nonzero
+constant, wedge multiplication of $\ell$ bivectors followed by taking the volume coefficient. Use
+the unnormalized alternation of
+\[
+X_1\wedge [X_2,X_3]\wedge\cdots\wedge[X_{n-1},X_n]
+\]
+with this coefficient as the form $\Pi$. This is primitive by Section~\ref{sec:trace}. Since
+$[Z_i,Z_j]=-w_i\wedge w_j$, all signed terms on $Z_1,\ldots,Z_n$ equal $(-1)^{\ell-1}$. The value
+is $(-1)^{\ell-1}n!$. On $\mathfrak{so}(U)$ the value is zero for lack of the $v_*$ direction.
+
+For odd $\ell$ the degree $n$ primitive space is one-dimensional. For even $\ell$ the trace and
+Pfaffian are independent even before assuming $T$. To see this, take $n=4r-1$ and in
+$\mathfrak{so}(U)$ use the $n$ skew matrices $w_i\wedge w_{i+1}$, with cyclic indices. A word
+contributing to the trace must be a closed walk using each edge of the cycle once. There are two
+cyclic orders, each giving one oriented traversal up to rotation. In the forward order the trace
+is 1. Reversing changes the trace by $(-1)^n$ and the permutation sign by $(-1)^{n(n-1)/2}$, both
+$-1$. Thus $\Omega_n$ evaluates to 2 on this list, whereas $\Pi$ vanishes there. This verifies
+independence as forms on the algebra. The cycle need not lie in an irreducible principal
+submodule.
+
+If $\alpha=a\Omega_n+b\Pi$ and $b\ne0$, use $M$. For $b=0$, $a\ne0$, use the copy in
+$\mathfrak{so}(U)$ when $T(\ell-1,2\ell-1)$ holds. This establishes the quantifier in
+Section~\ref{sec:statements} exactly in the asserted range.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{th:classical}]
+For type $A$, equation~\eqref{eq:omega} reduces the problem to
+$c_m(n)\ne0$. Conditions 1 and 2 follow from \eqref{eq:primeC}
+and the complete residue table in Section~\ref{sec:allranks}.
+Proposition~\ref{th:gaussian} and the divisor test give conditions
+3 and 7. Theorems~\ref{th:equal} and~\ref{th:two} give 4 and 5.
+Theorems~\ref{th:power} and~\ref{th:digit} give 6, and
+Theorem~\ref{th:family} gives 8 and 9. The preceding restrictions
+give the result in the other three series, including the additional
+Pfaffian direction.
+\end{proof}
+
+The sufficient conditions leave some dimensions untreated. In particular
+they give no all-rank theorem in degree 33 for type $A$ or in degree 35
+for the odd-exponent trace series. For $m=p^a$ with $a>1$,
+\eqref{eq:power} alone leaves the multiples of $p^{a+1}$ undecided.
+For $m=p-1$ the unit condition on $N(a,b)$ is unresolved here in
+general, and \eqref{eq:two} has an additional zero factor when
+$s\not\equiv0,-1\pmod p$. Vanishing of a residue in any of these
+tests gives no counterexample in characteristic zero.
+
+\section{Reproducing the finite calculations}\label{sec:verification}
+
+The companion \texttt{verify.py} uses only the Python standard library.
+From the directory containing the program, run
+\begin{center}
+\verb|OMP_NUM_THREADS=1 python3 -IB -W error verify.py|
+\end{center}
+Assertions must be enabled. The program constructs the matrices without
+external data, checks the individual values and compares the set of
+pairs with the full list in Theorem~\ref{th:exceptional}. It ends with
+\texttt{PASS} after all checks succeed. The recurrences determine the
+numbers independently of the packing used to accelerate the computations.
+
+\subsection{Exceptional inputs and exterior powers}\label{sec:checkexc}
+
+\paragraph{Exceptional certificates.} The script reconstructs the four root models, the
+representations and the two foldings. It checks their relations, weight counts, the strings used,
+the exact divisions and the tables of Section~\ref{sec:roots}. For \eqref{eq:prime} it checks the
+input traces and the Vandermonde and sign arithmetic, with a separate direct evaluation by
+\eqref{eq:subset} in degree 11. In \eqref{eq:subset} a fixed output weight and subset determine
+the input weight. Columns inside that input weight are packed independently. If $b$ is the maximum
+weight multiplicity and $q$ the modulus, nonnegative representatives of signed factors bound every
+field by $(2m)!(bq)^{2m+1}$ before final reduction.
+
+\paragraph{Degree 27.} The code checks the minuscule pairing, the weight decomposition, the ranks
+and the two-column recurrence in Section~\ref{sec:precision}. In degree 15 it cross-checks the
+two-column implementation by a separate sparse integer walk. It solves the 54-variable system,
+checks every residual, and contracts with the last vector. It constructs the two Jacobians over
+the integers, checks determinant ratios by rational elimination and direct determinants, and
+verifies every discarded coordinate and multiplier in Section~\ref{sec:ratio}. No alternating
+product of 27 adjoint matrices of $E_8$ is computed directly. For Section~\ref{sec:obstruction}
+the script checks the triangular coefficients, the block divisions and the two powers of the
+conjugation difference at 29.
+
+\paragraph{Projector arithmetic.} For each length $c$ at the preceding level, form
+$Q_{k-1}[b,c]J_{k-1}[a,c]$ for all admissible $a,b$. These do not depend on $t$. The
+implementation temporarily concatenates multiple blocks of columns to do row operations together.
+It then forms \eqref{eq:M} at each $t$, splits by the pivot rule and applies \eqref{eq:words}.
+Only adjacent exterior levels are needed for the matrices. Ranks used in this algorithm are proven
+in Section~\ref{sec:ranks}. The program finds that many pivots. For \emph{every constructed block}
+it multiplies out $JQ=M$ and $QJ=1$. The second multiplication uses partial sums over chunks of at
+most 200 indices, reducing each chunk before summing. The number of chunks is also checked to be
+at most 200. For blocks of size at most 32 the program repeats both checks by ordinary unpacked
+multiplication. The script skips channels of zero multiplicity by the proven character rule.
+
+\paragraph{Integer bounds.} Packed rows are integers in radix $2^{24}$. Reduced coefficients lie
+between 0 and $p-1\le46$. Within a single digit the product blocks and the row-vector times $J$
+involve at most 200 summands, checked from the multiplicities. In \eqref{eq:M} there are at most
+$|\mathcal F(b,d)|$ contributions and the identity term. In \eqref{eq:words} there are at most
+$|D|\max_a|\mathcal F(a,d)|$ contributions after first computing the row times $J$. These counts
+are at most 200. In elimination each update adds a nonnegative residue times a reduced row, at
+most once per pivot before reducing again. The backward step uses the original coefficients at the
+later pivots since each row already cleared there has zeros at all the other later pivots. Every
+digit is bounded before reduction by
+\[
+46+200\cdot46^2=423246<2^{24}.
+\]
+Pivots of an unreduced row are read using all 24 bits. The selected columns and rows are
+serialized only after reduction.
+
+For a digit $x$ first set $z=(x\bmod4096)+(4096\bmod p)\lfloor x/4096\rfloor$. For $p=47$ the
+quotient $\lfloor z/47\rfloor$ is exactly $\lfloor2789z/2^{17}\rfloor$ on this range, fitting in 7
+bits. For the other primes set $q=\lfloor z\lfloor 2^{16}/p\rfloor/2^{16}\rfloor$ and $y=z-pq$.
+Subtract $p$ once if bit 7 of $y+128-p$ is set. The verifier checks the first product fits in 24
+bits, the quotient widths, and all remainder rules exhaustively up to $4095+(4096\bmod
+p)\lfloor423246/4096\rfloor$. Products, shifts with masks and nonnegative subtractions therefore
+never mix digits.
+
+\paragraph{Cross-checks.} At degrees through 9 the program also carries the chosen top vectors in
+ordinary exterior monomials. On a basis tensor it wedges the final letter on the right, counting
+larger indices for the sign. The resulting top coefficient is $\lambda$ of \eqref{eq:orientation}.
+The direct subset alternation on the actual matrices checks \eqref{eq:orientation} for the $E_6$
+degree-9 computation and two classical dimensions in each of degrees 3, 5, 7, 9.
+
+\subsection{Classical controls}\label{sec:checkclassical}
+
+\paragraph{Classical matrices.} The script checks the triple, strings, bilinear form and dimension
+counts through $n=16$. It computes \eqref{eq:scalar} in integers for $1\le m\le7$ at the
+interpolation points and one further point, and checks \eqref{eq:omega} separately by
+\eqref{eq:subset} at $n=m+1,m+2$ modulo 101 and 103. It checks every claimed coefficient sign
+before and after translation, the displayed sign changes and the small prime congruences. In the D
+calculation it checks bivector brackets for $3\le\ell\le6$, the full Pfaffian alternation for
+$\ell=3,4$, and both cycle and off-diagonal traces for $\ell=4,6$.
+
+\paragraph{Determinants and shifts.} The Gaussian moment in \eqref{eq:minrank} is computed for
+$m=1,\ldots,7$ by complementary minors of the Sylvester matrix. Reversing the columns and the row
+order in the first minor turns it into a shifted coefficient minor for the conjugate polynomial.
+The remaining sign from $(-1)^j$ cancels the Laplace sign. Matching exponents $a_j$ across the two
+minors gives the exact multiplier $\prod_j a_j!\binom mj^{a_j}$. The script checks
+\eqref{eq:shifts} through $m=8$, checks the divided block congruence for
+$q=2,3,4,5,7,8,9,16,25,27$ and $n=q,2q,3q$, and evaluates \eqref{eq:first} directly for those
+$q\le8$. It independently expands the character formula for $m=1,2$.
+
+\paragraph{All-rank certificates.} Every residue in Section~\ref{sec:uniform} is recomputed. For
+the three longer rows, the implementation packs independent residues into binary fields and groups
+the eight indices nearest the zero weight. For a fixed subset of the other indices, contributions
+from smaller outside subsets are known. The triangular recurrence on the eight remaining bits
+first solves the half excluding the largest remaining bit, adds the terms inserting it, then
+solves the half containing it. The insertion sign counts lower selected bits as in
+\eqref{eq:recurrence}. A final permutation sign restores the original order.
+
+\paragraph{Integer bounds for packing.} For modulus 31 the fields have 15 bits. Two sums of
+base-32 digits preserve the residue and leave a representative at most 33. Input sums are bounded
+by $26\cdot33\cdot30<2^{15}$. For modulus 37 they have 25 bits. The reduction sends $x$ to
+$x-37\lfloor7084\lfloor x/32\rfloor/8192\rfloor$. On $0\le x<2^{17}$ this lies in $[0,100]$ and
+the intermediate product is below $2^{25}$, checked exhaustively. The sums are bounded by
+$24\cdot100\cdot36<2^{17}$. Thus neither carries nor borrows mix fields.
+
+\paragraph{Nonzero residues in Theorem~\ref{th:two}.} For odd primes through 19 and every $r$, the
+code checks \eqref{eq:band}, the divisibilities, the boundary factors and \eqref{eq:arrows} at
+$s=1,2,3$. It evaluates \eqref{eq:lambda} by an independent alternating walk and checks
+\eqref{eq:moment} for $m=2,4,6,8$ and all $a+b=m-1$. The moments in the table and
+\eqref{eq:explicit} through $b=7$ are computed from determinant coefficients. For $p=3,5,7$ the
+interpolated full polynomials give an independent check of \eqref{eq:two} for every $r$ and $0\le
+s<2p$.
+
+\paragraph{Prime-power exponents.} For $q=3,5,7,9,11,13,25,27$ and $2\le s\le\min(5,p+1)$, the
+verifier tests \eqref{eq:bands}--\eqref{eq:quotient} for $-q\le j<n+q$, comparing with independent
+finite-matrix entries from \eqref{eq:jordan} whenever both endpoints are inside the matrix. It
+checks the product of the normalization factors and the exponent $E$, and checks the formula for
+$H$ on the prime field. For $q=3,5,7,9$ it also tests \eqref{eq:power} by direct integer
+evaluation of \eqref{eq:scalar} at those dimensions and computes \eqref{eq:loop} independently by
+a signed shift recurrence on unrestricted indices.
+
+\paragraph{Second digit.} The script checks \eqref{eq:harmonic}, transposition, the scalar
+recurrences of \eqref{eq:columns}, the linear coefficients including both endpoints, and the two
+quadratic coefficients of \eqref{eq:quadratic} for every odd prime through 37. For $p=3,5,7$ a
+separate calculation with pairs of integers evaluates \eqref{eq:basevalue} and the entire first
+variation for each diagonal matrix unit. The script also checks \eqref{eq:digit} directly using
+\eqref{eq:scalar} at $n=p^2,2p^2$ for these three primes.
+
+The endpoint checks apply every positive shift power below the
+block length to the first column and its transpose to the first row
+for lengths $3,5,7,17,19$. They test the support used in the product
+$FHC$. These finite computations supplement the proofs of the
+polynomial, representation-theoretic and valuation identities that
+extend the results to unbounded parameters.
+
+\section*{Author contributions and use of AI}
+
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{9}
+
+\bibitem{BK}
+N.~Bushek and S.~Kumar,
+\href{https://doi.org/10.1016/j.difgeo.2014.01.004}{Hitchin's conjecture for simply-laced Lie algebras implies that for any simple Lie algebra},
+\emph{Differential Geom. Appl.} \textbf{35} (2014), 210--223.
+
+\bibitem{Hitchin2011}
+N.~Hitchin,
+\href{https://doi.org/10.1007/978-3-642-20300-8_8}{Stable bundles and polyvector fields},
+in \emph{Complex and Differential Geometry}
+(W.~Ebeling, K.~Hulek and K.~Smoczyk, eds.),
+Springer Proc. Math. \textbf{8}, Springer, Heidelberg, 2011, 135--156.
+
+\bibitem{Hitchin2023}
+N.~Hitchin,
+\href{https://doi.org/10.4310/PAMQ.2023.v19.n6.a2}{A remark on calibrations and Lie groups},
+\emph{Pure Appl. Math. Q.} \textbf{19} (2023), no.~6, 2663--2673.
+
+\bibitem{Jia}
+Boming Jia,
+Hitchin's conjecture for $\mathfrak{sl}_n$ in odd prime degree,
+preprint, September 2026, \href{https://arxiv.org/abs/2609.12118}{arXiv:2609.12118}.
+
+\bibitem{Kostant1958}
+B.~Kostant,
+\href{https://doi.org/10.1512/iumj.1958.7.57019}{A theorem of Frobenius, a theorem of Amitsur--Levitski and cohomology theory},
+\emph{J. Math. Mech.} \textbf{7} (1958), no.~2, 237--264.
+
+\bibitem{Kostant1959}
+B.~Kostant,
+\href{https://doi.org/10.2307/2372999}{The principal three-dimensional subgroup and the Betti numbers of a complex simple Lie group},
+\emph{Amer. J. Math.} \textbf{81} (1959), no.~4, 973--1032.
+
+\bibitem{Koszul}
+J.-L.~Koszul,
+\href{https://doi.org/10.24033/bsmf.1410}{Homologie et cohomologie des alg\`ebres de Lie},
+\emph{Bull. Soc. Math. France} \textbf{78} (1950), 65--127.
+
+\end{thebibliography}
+\end{document}
